@@ -18,11 +18,10 @@ applyRequestLogger(app);
 // Debug: registra o corpo bruto que chega nos endpoints de auth, antes do router.
 app.use(express.raw({ type: () => true, limit: '16mb' }));
 app.use((req, res, next) => {
-  if (req.method === 'POST' && /MajorLogin|MajorRegister|^\/Login/.test(req.path)) {
+  if (req.method === 'POST' && /MajorLogin|MajorRegister/.test(req.path)) {
     const b = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0);
-    logger.info('[debug] %s ct=%s clen=%s got=%d head=%s tail=%s',
-      req.path, req.headers['content-type'], req.headers['content-length'], b.length,
-      b.slice(0, 40).toString('latin1'), b.slice(-12).toString('latin1'));
+    const txt = b.slice(0, 24).toString('latin1');
+    logger.info(`[debug] ${req.path} ct=${req.headers['content-type']} clen=${req.headers['content-length']} te=${req.headers['transfer-encoding'] || '-'} got=${b.length} temPct=${b.includes(0x25)} head=${txt} hex=${b.slice(0, 16).toString('hex')}`);
   }
   next();
 });
