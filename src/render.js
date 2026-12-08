@@ -43,7 +43,14 @@ app.use('/', createProtocolRouter({ filter: (c) => !AUTH_COMMANDS.has(c) }));
 app.use('/api', require('./routes/index'));
 
 app.get('/health', (req, res) => res.json({ status: 'ok', server: 'render', version: require('../config/default').version }));
-app.use((req, res) => { res.type('text/plain'); res.status(404).send('Not implemented!!'); });
+// O cliente chama dezenas de endpoints que este build nao mapeia (GetAccountKocInfo,
+// SetWeaponSkinCustom, UsePlayItemLimitedCards...). Responder 404 com texto faz o jogo
+// exibir "Not implemented!!" na tela; 200 vazio faz o cliente seguir com o default do
+// protobuf, como ja acontece nos endpoints mapeados sem handler.
+app.use((req, res) => {
+  if (req.method === 'POST') return res.status(200).type('application/octet-stream').end();
+  res.type('text/plain'); res.status(404).send('Not implemented!!');
+});
 app.use(errorHandler);
 
 const port = Number(process.env.PORT || 10000);
