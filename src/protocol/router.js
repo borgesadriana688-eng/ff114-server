@@ -226,10 +226,10 @@ function createProtocolRouter({ filter } = {}) {
       // 1) Decode the request (if any).
       let reqObj = {};
       const rawBody = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0);
+      const b64Body = isBase64Mode(rawBody);
       let plain = Buffer.alloc(0);
 
       if (rawBody.length > 0) {
-        const b64Body = isBase64Mode(rawBody);
         plain = decrypt(bodyToCipher(rawBody, b64Body));
         const ReqType = lookup(reqTypeName);
         if (ReqType) {

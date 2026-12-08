@@ -143,6 +143,7 @@ const insertStmt = db.prepare(`
 
 const updateStmt = db.prepare(`
   UPDATE accounts SET
+    open_id          = COALESCE(@open_id, open_id),
     open_id_type     = @open_id_type,
     nickname         = @nickname,
     region           = @region,
