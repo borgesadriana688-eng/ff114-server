@@ -125,27 +125,39 @@ function loadHandlers() {
 
 // --- transport helpers -----------------------------------------------------
 
-function bodyToCipher(body) {
-  // express.raw gives us a Buffer; base64 mode means that Buffer is base64 text.
-  if (BODY_ENCODING === 'base64') {
+// Alguns builds do cliente mandam o ciphertext em base64 e outros mandam os
+// bytes crus. Em vez de depender de configuracao, detecta pelo conteudo.
+function looksBase64(buf) {
+  if (!buf || buf.length < 16) return false;
+  const s = buf.toString('latin1').trim();
+  if (s.length % 4 !== 0) return false;
+  return /^[A-Za-z0-9+/]+={0,2}$/.test(s);
+}
+
+function isBase64Mode(body) {
+  return BODY_ENCODING === 'base64' || looksBase64(body);
+}
+
+function bodyToCipher(body, b64) {
+  if (b64) {
     return Buffer.from(body.toString('utf8').trim(), 'base64');
   }
   return body;
 }
 
-function cipherToBody(cipher) {
-  if (BODY_ENCODING === 'base64') {
+function cipherToBody(cipher, b64) {
+  if (b64) {
     return Buffer.from(cipher.toString('base64'), 'utf8');
   }
   return cipher;
 }
 
 // AES-encode `resObj` against `resTypeName` and write the transport response.
-function sendEncoded(res, resTypeName, resObj) {
+function sendEncoded(res, resTypeName, resObj, b64) {
   const ResType = lookup(resTypeName) || lookup('Empty');
   const message = ResType.fromObject(resObj || {});
   const encoded = ResType.encode(message).finish();
-  res.status(200).type('application/octet-stream').send(encoded);
+  res.status(200).type('application/octet-stream').send(cipherToBody(encoded, b64));
 }
 
 // Plaintext (non-protobuf) endpoints. Some telemetry endpoints (e.g. LogEvent)
@@ -217,7 +229,8 @@ function createProtocolRouter({ filter } = {}) {
       let plain = Buffer.alloc(0);
 
       if (rawBody.length > 0) {
-        plain = decrypt(bodyToCipher(rawBody));
+        const b64Body = isBase64Mode(rawBody);
+        plain = decrypt(bodyToCipher(rawBody, b64Body));
         const ReqType = lookup(reqTypeName);
         if (ReqType) {
           const msg = ReqType.decode(plain);
@@ -254,7 +267,7 @@ function createProtocolRouter({ filter } = {}) {
           // No / invalid token on an authed endpoint: respond benignly with a
           // default-constructed resType (never crash the client).
           logger.warn(`[router] ${cmd}: missing/invalid token -> empty response`);
-          return sendEncoded(res, resTypeName, {});
+          return sendEncoded(res, resTypeName, {}, b64Body);
         }
       }
 
@@ -306,7 +319,7 @@ function createProtocolRouter({ filter } = {}) {
       req.decodedResponse = resObj;
 
       // 4) Encode + transport wrap (responses are plaintext protobuf).
-      return sendEncoded(res, resTypeName, resObj);
+      return sendEncoded(res, resTypeName, resObj, b64Body);
     } catch (err) {
       logger.error(`[router] ${cmd} failed: ${err.stack || err.message}`);
       next(err);
