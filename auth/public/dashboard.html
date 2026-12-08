@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #050508;
+            min-height: 100vh;
+            color: #eee;
+            overflow-x: hidden;
+        }
+
+        .bg-glow {
+            position: fixed; top: -250px; left: 50%; transform: translateX(-50%);
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(255,23,68,0.05) 0%, transparent 70%);
+            pointer-events: none; z-index: 0;
+        }
+
+        .top-bar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(5,5,8,0.92);
+            border-bottom: 1px solid rgba(255,23,68,0.15);
+            padding: 14px 28px;
+            display: flex; align-items: center; justify-content: space-between;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+        }
+        .top-bar-logo { display: flex; align-items: center; gap: 14px; }
+        .top-bar-logo svg { filter: drop-shadow(0 0 8px rgba(255,23,68,0.4)); }
+        .top-bar-logo .name {
+            color: #ff1744; font-size: 18px; font-weight: 700;
+            letter-spacing: 4px; text-transform: uppercase;
+        }
+        .top-bar-right { display: flex; align-items: center; gap: 14px; }
+
+        .lang-switcher {
+            display: flex; gap: 3px;
+            background: rgba(255,23,68,0.06);
+            border: 1px solid rgba(255,23,68,0.12);
+            border-radius: 8px; padding: 3px;
+        }
+        .lang-btn {
+            background: transparent; border: none;
+            color: #444; padding: 5px 10px; border-radius: 6px;
+            font-size: 11px; font-weight: 700; cursor: pointer;
+            font-family: 'Rajdhani'; text-transform: uppercase;
+            letter-spacing: 1px; transition: all 0.2s;
+        }
+        .lang-btn:hover { color: #888; }
+        .lang-btn.active {
+            background: rgba(255,23,68,0.2);
+            color: #ff5252;
+        }
+
+        .user-badge {
+            display: flex; align-items: center; gap: 8px;
+            background: rgba(255,23,68,0.06);
+            border: 1px solid rgba(255,23,68,0.1);
+            border-radius: 8px; padding: 6px 14px;
+        }
+        .user-badge .avatar {
+            width: 26px; height: 26px; border-radius: 50%;
+            background: linear-gradient(135deg, #ff1744, #6b1fd4);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 700; color: #fff;
+        }
+        .user-badge .username {
+            color: #aaa; font-size: 13px; font-weight: 500;
+        }
+
+        .btn-logout {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: #666; padding: 7px 16px; border-radius: 8px;
+            font-size: 11px; cursor: pointer;
+            font-family: 'Rajdhani'; text-transform: uppercase;
+            font-weight: 600; letter-spacing: 1px; transition: all 0.3s;
+        }
+        .btn-logout:hover { background: rgba(255,107,107,0.1); border-color: rgba(255,107,107,0.2); color: #ff6b6b; }
+
+        .main { padding: 90px 24px 60px; max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+
+        .tabs {
+            display: flex; gap: 0; margin-bottom: 24px;
+            background: rgba(15,15,18,0.8);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 12px; padding: 4px;
+        }
+        .tab {
+            flex: 1; padding: 13px; text-align: center; cursor: pointer;
+            border-radius: 10px;
+            font-size: 13px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 2px; color: #444; transition: all 0.3s;
+        }
+        .tab:hover { color: #888; }
+        .tab.active {
+            background: linear-gradient(135deg, rgba(255,23,68,0.15), rgba(211,47,47,0.08));
+            color: #ff5252;
+            box-shadow: 0 2px 12px rgba(255,23,68,0.1);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        .section {
+            background: linear-gradient(160deg, rgba(18,18,22,0.9), rgba(10,10,13,0.9));
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+        .section:hover { border-color: rgba(255,23,68,0.08); }
+
+        .section-title {
+            color: #ff5252; font-size: 14px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 3px;
+            margin-bottom: 22px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .section-title::before {
+            content: ''; width: 3px; height: 18px;
+            background: linear-gradient(180deg, #ff1744, #6b1fd4);
+            border-radius: 2px;
+        }
+
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 20px; border-radius: 20px;
+            font-size: 11px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1.5px; margin-bottom: 20px;
+        }
+        .badge-active {
+            background: rgba(105,240,174,0.08);
+            color: #69f0ae; border: 1px solid rgba(105,240,174,0.15);
+        }
+        .badge-active::before {
+            content: ''; width: 6px; height: 6px;
+            background: #69f0ae; border-radius: 50%;
+            box-shadow: 0 0 8px #69f0ae;
+        }
+        .badge-inactive {
+            background: rgba(255,107,107,0.08);
+            color: #ff6b6b; border: 1px solid rgba(255,107,107,0.15);
+        }
+
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+        .info-card {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 12px; padding: 16px;
+            transition: all 0.3s;
+        }
+        .info-card:hover { border-color: rgba(255,23,68,0.1); }
+        .info-card .label {
+            font-size: 10px; color: #555; text-transform: uppercase;
+            letter-spacing: 1.5px; margin-bottom: 6px;
+        }
+        .info-card .value {
+            font-size: 15px; font-weight: 600; color: #ddd;
+            word-break: break-all; font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.5px;
+        }
+        .info-card .value.hidden-data { color: #333; font-style: italic; font-family: 'Rajdhani'; }
+
+        .plan-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 24px; border-radius: 20px;
+            font-size: 13px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, rgba(255,23,68,0.12), rgba(211,47,47,0.06));
+            color: #ff5252;
+            border: 1px solid rgba(255,23,68,0.2);
+        }
+
+        .time-bar {
+            width: 100%; height: 5px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 3px; margin: 16px 0; overflow: hidden;
+        }
+        .time-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff1744, #ff5252);
+            border-radius: 3px; transition: width 0.8s ease;
+            box-shadow: 0 0 10px rgba(255,23,68,0.3);
+        }
+
+        .plan-info-text { text-align: center; color: #555; font-size: 12px; margin-bottom: 14px; letter-spacing: 0.5px; }
+
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block; color: #ff1744; font-size: 10px; font-weight: 600;
+            margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1.5px;
+        }
+        .form-group input {
+            width: 100%; padding: 14px 16px;
+            background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px; color: #eee; font-size: 14px;
+            font-family: 'Rajdhani'; transition: all 0.3s;
+        }
+        .form-group input:focus { outline: none; border-color: rgba(255,23,68,0.4); background: rgba(0,0,0,0.6); }
+        .form-group input::placeholder { color: #333; }
+
+        .captcha-box {
+            margin: 18px 0; display: flex; justify-content: center;
+        }
+        .captcha-box label {
+            display: flex; align-items: center; gap: 12px; cursor: pointer;
+            color: #888; font-size: 13px;
+            background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05);
+            padding: 12px 24px; border-radius: 10px;
+            transition: all 0.3s;
+        }
+        .captcha-box label:hover { border-color: rgba(255,23,68,0.15); }
+        .captcha-box input[type="checkbox"] {
+            width: 18px; height: 18px; accent-color: #ff1744;
+        }
+
+        .btn-action {
+            width: 100%; padding: 15px;
+            background: linear-gradient(135deg, #ff1744, #c62828);
+            color: #fff; border: none; border-radius: 10px;
+            font-size: 13px; font-weight: 700; font-family: 'Rajdhani';
+            cursor: pointer; text-transform: uppercase; letter-spacing: 2px;
+            transition: all 0.3s; position: relative; overflow: hidden;
+        }
+        .btn-action::after {
+            content: ''; position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.05) 50%, transparent 60%);
+            transition: transform 0.4s; transform: translateX(-100%);
+        }
+        .btn-action:hover:not(:disabled)::after { transform: translateX(100%); }
+        .btn-action:hover:not(:disabled) {
+            box-shadow: 0 0 30px rgba(255,23,68,0.25);
+            transform: translateY(-1px);
+        }
+        .btn-action:disabled { opacity: 0.35; cursor: not-allowed; }
+
+        .color-grid { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 16px 0; }
+        .color-btn {
+            width: 42px; height: 42px; border-radius: 10px;
+            border: 2px solid transparent; cursor: pointer;
+            transition: all 0.2s; position: relative;
+        }
+        .color-btn:hover { transform: scale(1.12); }
+        .color-btn.selected {
+            border-color: #fff;
+            box-shadow: 0 0 16px rgba(255,23,68,0.5);
+        }
+        .color-btn.selected::after {
+            content: ''; position: absolute; inset: -4px;
+            border: 1px solid rgba(255,23,68,0.3);
+            border-radius: 13px;
+        }
+        .btn-remove-color {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: #666; padding: 9px 24px; border-radius: 8px;
+            font-size: 11px; cursor: pointer; font-family: 'Rajdhani';
+            text-transform: uppercase; font-weight: 600; letter-spacing: 1px;
+            transition: all 0.3s; margin-top: 10px;
+        }
+        .btn-remove-color:hover { border-color: rgba(255,23,68,0.2); color: #ff5252; }
+
+        .error-msg {
+            background: rgba(255,107,107,0.06); border: 1px solid rgba(255,107,107,0.12);
+            color: #ff6b6b; padding: 12px 16px; border-radius: 10px;
+            margin-bottom: 16px; font-size: 13px; text-align: center;
+            display: none; letter-spacing: 0.5px;
+        }
+        .success-msg {
+            background: rgba(105,240,174,0.06); border: 1px solid rgba(105,240,174,0.12);
+            color: #69f0ae; padding: 12px 16px; border-radius: 10px;
+            margin-bottom: 16px; font-size: 13px; text-align: center;
+            display: none; letter-spacing: 0.5px;
+        }
+
+        .no-login-notice {
+            background: rgba(255,183,77,0.06); border: 1px solid rgba(255,183,77,0.12);
+            color: #ffb74d; padding: 14px; border-radius: 12px;
+            text-align: center; font-size: 13px; margin-top: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .config-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .config-card {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 14px; padding: 22px;
+            transition: border-color 0.3s;
+        }
+        .config-card:hover { border-color: rgba(255,23,68,0.08); }
+        .config-card h3 {
+            color: #ff5252; font-size: 12px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .config-card h3::before {
+            content: ''; width: 3px; height: 14px;
+            background: linear-gradient(180deg, #ff1744, #6b1fd4);
+            border-radius: 2px;
+        }
+
+        .toast {
+            position: fixed; bottom: 28px; right: 28px;
+            background: linear-gradient(135deg, #ff1744, #6b1fd4);
+            color: #fff; padding: 14px 28px;
+            border-radius: 10px; font-size: 13px; font-weight: 600;
+            opacity: 0; transform: translateY(12px);
+            transition: all 0.3s; z-index: 999;
+            box-shadow: 0 8px 30px rgba(255,23,68,0.3);
+            pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,23,68,0.15); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,23,68,0.3); }
+
+        @media (max-width: 640px) {
+            .top-bar { padding: 12px 16px; }
+            .top-bar-logo .name { font-size: 14px; letter-spacing: 2px; }
+            .main { padding: 80px 14px 40px; }
+            .section { padding: 20px; }
+            .config-grid { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr 1fr; }
+            .user-badge .username { display: none; }
+            .tabs { margin-bottom: 18px; }
+            .tab { padding: 11px 8px; font-size: 11px; letter-spacing: 1px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <div class="top-bar">
+        <div class="top-bar-logo">
+            <svg width="30" height="30" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="36" height="36" rx="8" fill="#121216" stroke="#ff1744" stroke-width="1" stroke-opacity="0.3"/>
+                <text x="20" y="27" font-family="Arial" font-size="20" font-weight="bold" fill="#ff1744" text-anchor="middle">E</text>
+            </svg>
+            <span class="name">Painel</span>
+        </div>
+        <div class="top-bar-right">
+            <div class="lang-switcher">
+                <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+                <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+                <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+            </div>
+            <div class="user-badge">
+                <div class="avatar" id="userAvatar">?</div>
+                <span class="username" id="userDisplay"></span>
+            </div>
+            <button class="btn-logout" onclick="logout()" id="btnLogout"></button>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('status')" id="tabStatus"></div>
+            <div class="tab" onclick="switchTab('config')" id="tabConfig"></div>
+        </div>
+
+        <div class="tab-content active" id="tab-status">
+            <div class="section">
+                <div class="section-title" id="sectionStatusTitle"></div>
+                <div style="text-align:center; margin-bottom:18px;">
+                    <span class="status-badge" id="statusBadge">-</span>
+                </div>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="label" id="lblNickname"></div>
+                        <div class="value" id="infoNickname">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="label">UID</div>
+                        <div class="value" id="infoUid">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="label" id="lblUsername"></div>
+                        <div class="value" id="infoUsername">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="label" id="lblPlan"></div>
+                        <div class="value" id="infoPlan">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="label" id="lblTime"></div>
+                        <div class="value" id="infoTime">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="label" id="lblLastLogin"></div>
+                        <div class="value" id="infoLastLogin">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="label" id="lblCreated"></div>
+                        <div class="value" id="infoCreated">-</div>
+                    </div>
+                </div>
+                <div id="noLoginNotice" class="no-login-notice" style="display:none;"></div>
+            </div>
+
+            <div class="section">
+                <div class="section-title" id="sectionPlanTitle"></div>
+                <div style="text-align:center;">
+                    <span class="plan-badge" id="planBadge">-</span>
+                    <div class="plan-info-text" id="planTimeText">-</div>
+                </div>
+                <div class="time-bar"><div class="time-bar-fill" id="timeBarFill" style="width:0%"></div></div>
+                <div class="plan-info-text" id="planInfoText"></div>
+
+                <div class="form-group">
+                    <label id="lblRenewKey"></label>
+                    <input type="text" id="renewKey" autocomplete="off">
+                </div>
+                <div class="captcha-box">
+                    <label>
+                        <input type="checkbox" id="captchaCheck" onchange="captchaOk=this.checked">
+                        <span id="lblCaptcha"></span>
+                    </label>
+                </div>
+                <div class="error-msg" id="renewError"></div>
+                <div class="success-msg" id="renewSuccess"></div>
+                <button class="btn-action" id="btnRenew" onclick="renewKey()" disabled></button>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tab-config">
+            <div class="section">
+                <div class="section-title" id="sectionConfigTitle"></div>
+                <div class="config-grid">
+                    <div class="config-card">
+                        <h3 id="h3Color"></h3>
+                        <div class="plan-info-text" id="colorInfoText" style="margin-bottom:12px;"></div>
+                        <div class="color-grid" id="colorGrid"></div>
+                        <div style="text-align:center;">
+                            <button class="btn-remove-color" onclick="removeColor()" id="btnRemoveColor"></button>
+                        </div>
+                    </div>
+                    <div class="config-card">
+                        <h3 id="h3Pass"></h3>
+                        <div class="form-group">
+                            <label id="lblCurrentPass"></label>
+                            <input type="password" id="currentPass">
+                        </div>
+                        <div class="form-group">
+                            <label id="lblNewPass"></label>
+                            <input type="password" id="newPass">
+                        </div>
+                        <div class="form-group">
+                            <label id="lblConfirmPass"></label>
+                            <input type="password" id="confirmPass">
+                        </div>
+                        <div class="error-msg" id="passError"></div>
+                        <div class="success-msg" id="passSuccess"></div>
+                        <button class="btn-action" onclick="changePassword()" id="btnChangePass"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/translations.js"></script>
+    <script>
+        const API_MAIN = '';
+        let userData = null;
+        let captchaOk = false;
+        let selectedColor = null;
+
+        const PLANS = {
+            'free': { name: 'FREE', maxUses: 30, colors: [] },
+            'vip': { name: 'VIP', maxUses: 60, colors: ['#ff0000','#0000ff','#00ff00'] },
+            'vip_pro': { name: 'VIP PRO', maxUses: 90, colors: ['#ff0000','#0000ff','#00ff00','#ff69b4','#000000','#ffb6c1','#ff00ff'] }
+        };
+        const ALL_COLORS = ['#ff0000','#0000ff','#00ff00','#ff69b4','#000000','#ffb6c1','#ff00ff'];
+
+        function setLang(lang) {
+            setServidorLang(lang);
+            applyTranslations();
+        }
+
+        function applyTranslations() {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === getServidorLang());
+            });
+            document.getElementById('tabStatus').textContent = t('dash_status');
+            document.getElementById('tabConfig').textContent = t('dash_config');
+            document.getElementById('sectionStatusTitle').textContent = t('dash_account_status');
+            document.getElementById('lblNickname').textContent = t('dash_nickname');
+            document.getElementById('lblUsername').textContent = t('dash_username');
+            document.getElementById('lblPlan').textContent = t('dash_plan');
+            document.getElementById('lblTime').textContent = t('dash_time');
+            document.getElementById('lblLastLogin').textContent = t('dash_last_login');
+            document.getElementById('lblCreated').textContent = t('dash_created');
+            document.getElementById('sectionPlanTitle').textContent = t('dash_plan_title');
+            document.getElementById('planInfoText').textContent = t('dash_plan_info');
+            document.getElementById('lblRenewKey').textContent = t('dash_renew_key');
+            document.getElementById('renewKey').placeholder = t('dash_renew_ph');
+            document.getElementById('btnRenew').textContent = t('dash_renew_btn');
+            document.getElementById('lblCaptcha').textContent = t('login_captcha');
+            document.getElementById('sectionConfigTitle').textContent = t('dash_config_title');
+            document.getElementById('h3Color').textContent = t('dash_nick_color');
+            document.getElementById('colorInfoText').textContent = t('dash_nick_color_info');
+            document.getElementById('btnRemoveColor').textContent = t('dash_remove_color');
+            document.getElementById('h3Pass').textContent = t('dash_change_pass');
+            document.getElementById('lblCurrentPass').textContent = t('dash_current_pass');
+            document.getElementById('currentPass').placeholder = t('dash_current_pass');
+            document.getElementById('lblNewPass').textContent = t('dash_new_pass');
+            document.getElementById('newPass').placeholder = t('dash_new_pass');
+            document.getElementById('lblConfirmPass').textContent = t('dash_confirm_pass');
+            document.getElementById('confirmPass').placeholder = t('dash_confirm_pass');
+            document.getElementById('btnChangePass').textContent = t('dash_pass_btn');
+            document.getElementById('btnLogout').textContent = t('dash_logout');
+            document.getElementById('noLoginNotice').textContent = t('dash_no_login');
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t2 => t2.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t2 => t2.classList.remove('active'));
+            if (tab === 'status') {
+                document.querySelectorAll('.tab')[0].classList.add('active');
+                document.getElementById('tab-status').classList.add('active');
+            } else {
+                document.querySelectorAll('.tab')[1].classList.add('active');
+                document.getElementById('tab-config').classList.add('active');
+            }
+        }
+
+        function init() {
+            var params = new URLSearchParams(window.location.search);
+            var user = params.get('user');
+            var uid = params.get('uid');
+            if (user) {
+                userData = { username: user, uid: uid };
+                localStorage.setItem('eternal_user', JSON.stringify(userData));
+            } else {
+                userData = JSON.parse(localStorage.getItem('eternal_user'));
+            }
+            if (!userData || !userData.username) { window.location.href = '/panel'; return; }
+            document.getElementById('userDisplay').textContent = userData.username;
+            document.getElementById('userAvatar').textContent = userData.username.charAt(0).toUpperCase();
+            loadStatus();
+            loadColors();
+        }
+
+        async function loadStatus() {
+            try {
+                const r = await fetch(`${API_MAIN}/api/account/status`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: userData.username })
+                });
+                const data = await r.json();
+                if (data.success) {
+                    const acc = data.account;
+                    document.getElementById('infoUid').textContent = acc.uid || '-';
+                    document.getElementById('infoUsername').textContent = acc.username || '-';
+                    document.getElementById('infoPlan').textContent = (acc.plan || 'free').toUpperCase().replace('_', ' ');
+                    document.getElementById('infoCreated').textContent = acc.created || '-';
+
+                    const plan = PLANS[acc.plan] || PLANS['free'];
+                    document.getElementById('planBadge').textContent = plan.name + ' - ' + t('dash_plan_active');
+                    document.getElementById('statusBadge').textContent = t('dash_active');
+                    document.getElementById('statusBadge').className = 'status-badge badge-active';
+
+                    if (acc.nickname && acc.has_logged_in) {
+                        document.getElementById('infoNickname').textContent = acc.nickname;
+                        document.getElementById('noLoginNotice').style.display = 'none';
+                    } else {
+                        document.getElementById('infoNickname').textContent = '-';
+                        document.getElementById('infoNickname').className = 'value hidden-data';
+                        document.getElementById('noLoginNotice').style.display = 'block';
+                    }
+
+                    document.getElementById('infoLastLogin').textContent = acc.last_login || '-';
+
+                    if (acc.time_remaining) {
+                        document.getElementById('infoTime').textContent = acc.time_remaining;
+                        const pct = Math.min(100, (acc.time_days || 30) / 30 * 100);
+                        document.getElementById('timeBarFill').style.width = pct + '%';
+                        document.getElementById('planTimeText').textContent = t('dash_time') + ': ' + acc.time_remaining;
+                    } else {
+                        document.getElementById('infoTime').textContent = '-';
+                        document.getElementById('planTimeText').textContent = t('dash_plan_active');
+                    }
+                }
+            } catch (e) { console.error('Status error:', e); }
+        }
+
+        function loadColors() {
+            const grid = document.getElementById('colorGrid');
+            grid.innerHTML = ALL_COLORS.map(c =>
+                '<div class="color-btn" style="background:' + c + '; ' + (c === '#000000' ? 'box-shadow: inset 0 0 0 1px #333;' : '') + '" onclick="selectColor(\'' + c + '\', this)"></div>'
+            ).join('');
+        }
+
+        function selectColor(color, el) {
+            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedColor = color;
+            applyColor(color);
+        }
+
+        async function applyColor(color) {
+            try {
+                await fetch(`${API_MAIN}/api/account/color`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: userData.username, color: color })
+                });
+            } catch (e) {}
+        }
+
+        async function removeColor() {
+            selectedColor = null;
+            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+            try {
+                await fetch(`${API_MAIN}/api/account/color`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: userData.username, color: null })
+                });
+            } catch (e) {}
+        }
+
+        async function changePassword() {
+            const cur = document.getElementById('currentPass').value;
+            const np = document.getElementById('newPass').value;
+            const cp = document.getElementById('confirmPass').value;
+            const err = document.getElementById('passError');
+            const ok = document.getElementById('passSuccess');
+            err.style.display = 'none'; ok.style.display = 'none';
+
+            if (!cur || !np) { err.textContent = t('dash_pass_fill'); err.style.display = 'block'; return; }
+            if (np.length < 6) { err.textContent = t('dash_pass_min'); err.style.display = 'block'; return; }
+            if (np !== cp) { err.textContent = t('dash_pass_mismatch'); err.style.display = 'block'; return; }
+
+            try {
+                const r = await fetch(`${API_MAIN}/api/account/change_password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: userData.username, current_password: cur, new_password: np })
+                });
+                const data = await r.json();
+                if (data.success) {
+                    ok.textContent = t('dash_pass_success'); ok.style.display = 'block';
+                    document.getElementById('currentPass').value = '';
+                    document.getElementById('newPass').value = '';
+                    document.getElementById('confirmPass').value = '';
+                } else {
+                    err.textContent = data.message || t('dash_pass_error'); err.style.display = 'block';
+                }
+            } catch (e) {
+                err.textContent = t('login_error'); err.style.display = 'block';
+            }
+        }
+
+        async function renewKey() {
+            if (!captchaOk) return;
+            const key = document.getElementById('renewKey').value.trim();
+            if (!key) return;
+            const btn = document.getElementById('btnRenew');
+            const err = document.getElementById('renewError');
+            const ok = document.getElementById('renewSuccess');
+            btn.disabled = true; btn.textContent = t('dash_renew_loading');
+            err.style.display = 'none'; ok.style.display = 'none';
+
+            try {
+                const r = await fetch(`${API_MAIN}/api/account/renew`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: userData.username, key: key })
+                });
+                const data = await r.json();
+                if (data.success) {
+                    ok.textContent = t('dash_renew_success'); ok.style.display = 'block';
+                    document.getElementById('renewKey').value = '';
+                    loadStatus();
+                } else {
+                    err.textContent = data.message || t('dash_renew_error'); err.style.display = 'block';
+                }
+            } catch (e) {
+                err.textContent = t('login_error'); err.style.display = 'block';
+            }
+            btn.disabled = false; btn.textContent = t('dash_renew_btn');
+        }
+
+        function showToast(msg) {
+            const t2 = document.getElementById('toast');
+            t2.textContent = msg;
+            t2.classList.add('show');
+            setTimeout(() => t2.classList.remove('show'), 2500);
+        }
+
+        function logout() {
+            localStorage.removeItem('eternal_user');
+            window.location.href = '/panel';
+        }
+
+        captchaOk = false;
+        applyTranslations();
+        init();
+    </script>
+</body>
+</html>

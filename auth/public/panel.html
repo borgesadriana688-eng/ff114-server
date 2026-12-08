@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Servidor - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Rajdhani', Arial, sans-serif;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 10px;
+        }
+        .top-bar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(0,0,0,0.85);
+            border-bottom: 2px solid #c62828;
+            padding: 12px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+            z-index: 100;
+        }
+        .top-bar-logo { display: flex; align-items: center; gap: 10px; }
+        .top-bar-logo span.name {
+            color: #c62828; font-size: 18px; font-weight: 700;
+            letter-spacing: 2px; text-transform: uppercase;
+        }
+        .lang-bar { display: flex; gap: 4px; }
+        .lang-btn {
+            background: rgba(255,23,68,0.08);
+            border: 1px solid rgba(255,23,68,0.2);
+            color: #666; padding: 4px 10px; border-radius: 4px;
+            font-size: 11px; font-weight: 700; cursor: pointer;
+            font-family: 'Rajdhani'; text-transform: uppercase;
+            transition: all 0.2s;
+        }
+        .lang-btn:hover { border-color: rgba(255,23,68,0.4); color: #aaa; }
+        .lang-btn.active {
+            background: rgba(255,23,68,0.2);
+            border-color: rgba(255,23,68,0.5);
+            color: #d32f2f;
+        }
+        .container {
+            background: linear-gradient(145deg, #1a1a1a 0%, #111 100%);
+            border: 1px solid #2a2a2a;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 400px; width: 100%;
+            margin-top: 60px;
+        }
+        .logo { text-align: center; margin-bottom: 25px; }
+        .logo h1 {
+            color: #c62828; font-size: 22px; font-weight: 700;
+            letter-spacing: 2px; text-transform: uppercase;
+            margin-top: 8px;
+        }
+        .logo p { color: #666; font-size: 13px; margin-top: 4px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block; color: #c62828;
+            font-size: 11px; font-weight: 600;
+            margin-bottom: 6px; text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .form-group input {
+            width: 100%; padding: 12px 14px;
+            background: #0a0a0a; border: 1px solid #2a2a2a;
+            border-radius: 6px; color: #eee; font-size: 14px;
+            font-family: 'Rajdhani', Arial, sans-serif;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus { outline: none; border-color: #d32f2f; }
+        .form-group input::placeholder { color: #444; }
+        .captcha-box {
+            margin: 18px 0; display: flex; justify-content: center;
+        }
+        .captcha-box label {
+            display: flex; align-items: center; gap: 10px;
+            cursor: pointer; color: #ccc; font-size: 14px;
+        }
+        .captcha-box input { width: 20px; height: 20px; accent-color: #c62828; }
+        .btn-login {
+            width: 100%; padding: 14px;
+            background: linear-gradient(135deg, #c62828 0%, #d32f2f 100%);
+            color: #000; border: none; border-radius: 6px;
+            font-size: 15px; font-weight: 700;
+            font-family: 'Rajdhani', Arial, sans-serif;
+            cursor: pointer; text-transform: uppercase; letter-spacing: 1px;
+            transition: opacity 0.2s;
+        }
+        .btn-login:hover { opacity: 0.9; }
+        .btn-login:disabled { opacity: 0.4; cursor: not-allowed; }
+        .error {
+            background: rgba(255,23,68,0.1);
+            border: 1px solid rgba(255,23,68,0.3);
+            color: #ff80ab; padding: 10px 14px;
+            border-radius: 6px; margin-bottom: 16px;
+            font-size: 13px; text-align: center;
+        }
+        .footer { text-align: center; margin-top: 18px; }
+        .footer a { color: #555; font-size: 11px; text-decoration: none; }
+        .footer a:hover { color: #c62828; }
+        .disclaimer-text {
+            text-align: center; color: #444;
+            font-size: 10px; margin-top: 20px;
+            max-width: 400px; line-height: 1.4;
+        }
+        .disclaimer-text strong { color: #c62828; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-logo">
+            <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="36" height="36" rx="8" fill="#1a1a1a"/>
+                <text x="20" y="27" font-family="Arial" font-size="22" font-weight="bold" fill="#c62828" text-anchor="middle">E</text>
+            </svg>
+            <span class="name">Servidor</span>
+        </div>
+        <div class="lang-bar">
+            <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+            <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                <rect x="5" y="5" width="70" height="70" rx="14" fill="#1a1a1a"/>
+                <text x="40" y="52" font-family="Arial" font-size="44" font-weight="bold" fill="#c62828" text-anchor="middle">E</text>
+            </svg>
+            <h1 id="loginTitle"></h1>
+            <p id="loginSubtitle"></p>
+        </div>
+
+        <form id="panelLoginForm">
+            <div class="form-group">
+                <label id="lblUser"></label>
+                <input type="text" name="username" id="username" required autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label id="lblPass"></label>
+                <input type="password" name="password" id="password" required>
+            </div>
+            <div class="captcha-box">
+                <label>
+                    <input type="checkbox" id="captchaCheck" onchange="onCaptcha(this.checked)">
+                    <span id="lblCaptcha"></span>
+                </label>
+            </div>
+            <button type="button" class="btn-login" id="btnLogin" onclick="doLogin()"></button>
+        </form>
+
+        <div class="footer">
+            <a href="/terms" id="linkTerms"></a> | <a href="/privacy" id="linkPrivacy"></a>
+        </div>
+    </div>
+
+    <div class="disclaimer-text" id="disclaimerText"></div>
+
+    <script src="js/translations.js"></script>
+    <script>
+        var captchaOk = false;
+
+        function setLang(lang) {
+            setServidorLang(lang);
+            applyTranslations();
+        }
+
+        function applyTranslations() {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === getServidorLang());
+            });
+            var l = getServidorLang();
+            document.getElementById('loginTitle').textContent = t('login_title');
+            document.getElementById('loginSubtitle').textContent = t('login_subtitle');
+            document.getElementById('lblUser').textContent = t('login_user');
+            document.getElementById('username').placeholder = t('login_user_ph');
+            document.getElementById('lblPass').textContent = t('login_pass');
+            document.getElementById('password').placeholder = t('login_pass_ph');
+            document.getElementById('lblCaptcha').textContent = t('login_captcha');
+            document.getElementById('btnLogin').textContent = t('login_btn');
+            document.getElementById('linkTerms').textContent = t('login_terms');
+            document.getElementById('linkPrivacy').textContent = t('login_privacy');
+            document.getElementById('disclaimerText').innerHTML = t('login_disclaimer');
+        }
+
+        function onCaptcha(checked) {
+            captchaOk = checked;
+            document.getElementById('btnLogin').disabled = !checked;
+        }
+
+        function doLogin() {
+            if (!captchaOk) {
+                alert(t('login_captcha_alert'));
+                return;
+            }
+            document.getElementById('btnLogin').disabled = true;
+            document.getElementById('btnLogin').textContent = t('login_btn_loading');
+
+            var username = document.getElementById('username').value.trim();
+            var password = document.getElementById('password').value;
+
+            fetch('/panel/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: username, password: password })
+            }).then(function(r) { return r.json(); }).then(function(data) {
+                if (data.success) {
+                    localStorage.setItem('eternal_user', JSON.stringify({
+                        username: username,
+                        uid: data.uid
+                    }));
+                    window.location.href = '/dashboard.html?user=' + encodeURIComponent(username) + '&uid=' + data.uid;
+                } else {
+                    alert(data.message || t('login_error'));
+                    document.getElementById('btnLogin').disabled = false;
+                    document.getElementById('btnLogin').textContent = t('login_btn');
+                }
+            }).catch(function() {
+                alert(t('login_error'));
+                document.getElementById('btnLogin').disabled = false;
+                document.getElementById('btnLogin').textContent = t('login_btn');
+            });
+        }
+
+        document.getElementById('password').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') { e.preventDefault(); doLogin(); }
+        });
+
+        applyTranslations();
+    </script>
+</body>
+</html>

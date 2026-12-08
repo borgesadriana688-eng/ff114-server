@@ -1,0 +1,1292 @@
+{
+  "nested": {
+    "wingclan": {
+      "nested": {
+        "F_proto_CSClanIDReq": {
+          "fields": {
+            "clan_id": {
+              "type": "uint64",
+              "id": 1
+            }
+          }
+        },
+        "F_proto_CSGetClanApplicationsAndInvitationsRes": {
+          "fields": {
+            "infos": {
+              "type": "F_proto_ClanApplicationAndInvitationInfo",
+              "id": 1,
+              "rule": "repeated"
+            },
+            "application_read_list": {
+              "type": "F_proto_ClanApplicationReadInfo",
+              "id": 2,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_ClanApplicationAndInvitationInfo": {
+          "fields": {
+            "inviter_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "inviter_name": {
+              "type": "string",
+              "id": 2
+            },
+            "basic_info": {
+              "type": "F_proto_AccountInfoBasic",
+              "id": 3
+            },
+            "application_type": {
+              "type": "int32",
+              "id": 4
+            },
+            "friend_in_clan": {
+              "type": "bool",
+              "id": 5
+            }
+          }
+        },
+        "F_proto_AccountInfoBasic": {
+          "fields": {
+            "account_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "account_type": {
+              "type": "uint32",
+              "id": 2
+            },
+            "nickname": {
+              "type": "string",
+              "id": 3
+            },
+            "external_id": {
+              "type": "string",
+              "id": 4
+            },
+            "region": {
+              "type": "string",
+              "id": 5
+            },
+            "level": {
+              "type": "uint32",
+              "id": 6
+            },
+            "exp": {
+              "type": "uint32",
+              "id": 7
+            },
+            "external_type": {
+              "type": "uint32",
+              "id": 8
+            },
+            "external_name": {
+              "type": "string",
+              "id": 9
+            },
+            "external_icon": {
+              "type": "string",
+              "id": 10
+            },
+            "banner_id": {
+              "type": "uint32",
+              "id": 11
+            },
+            "head_pic": {
+              "type": "uint32",
+              "id": 12
+            },
+            "clan_name": {
+              "type": "string",
+              "id": 13
+            },
+            "rank": {
+              "type": "uint32",
+              "id": 14
+            },
+            "ranking_points": {
+              "type": "uint32",
+              "id": 15
+            },
+            "role": {
+              "type": "uint32",
+              "id": 16
+            },
+            "has_elite_pass": {
+              "type": "bool",
+              "id": 17
+            },
+            "badge_cnt": {
+              "type": "uint32",
+              "id": 18
+            },
+            "badge_id": {
+              "type": "uint32",
+              "id": 19
+            },
+            "season_id": {
+              "type": "uint32",
+              "id": 20
+            },
+            "liked": {
+              "type": "uint32",
+              "id": 21
+            },
+            "is_deleted": {
+              "type": "bool",
+              "id": 22
+            },
+            "show_rank": {
+              "type": "bool",
+              "id": 23
+            },
+            "last_login_at": {
+              "type": "int64",
+              "id": 24
+            },
+            "external_uid": {
+              "type": "uint64",
+              "id": 25
+            },
+            "return_at": {
+              "type": "int64",
+              "id": 26
+            },
+            "championship_team_name": {
+              "type": "string",
+              "id": 27
+            },
+            "championship_team_member_num": {
+              "type": "uint32",
+              "id": 28
+            },
+            "championship_team_id": {
+              "type": "uint64",
+              "id": 29
+            },
+            "cs_rank": {
+              "type": "uint32",
+              "id": 30
+            },
+            "cs_ranking_points": {
+              "type": "uint32",
+              "id": 31
+            },
+            "weapon_skin_shows": {
+              "type": "uint32",
+              "id": 32,
+              "rule": "repeated"
+            },
+            "pin_id": {
+              "type": "uint32",
+              "id": 33
+            },
+            "is_cs_ranking_ban": {
+              "type": "bool",
+              "id": 34
+            },
+            "max_rank": {
+              "type": "uint32",
+              "id": 35
+            },
+            "cs_max_rank": {
+              "type": "uint32",
+              "id": 36
+            },
+            "max_ranking_points": {
+              "type": "uint32",
+              "id": 37
+            },
+            "game_bag_show": {
+              "type": "uint32",
+              "id": 38
+            },
+            "peak_rank_pos": {
+              "type": "uint32",
+              "id": 39
+            },
+            "cs_peak_rank_pos": {
+              "type": "uint32",
+              "id": 40
+            },
+            "account_prefers": {
+              "type": "F_proto_AccountPrefers",
+              "id": 41
+            },
+            "periodic_ranking_points": {
+              "type": "uint32",
+              "id": 42
+            },
+            "periodic_rank": {
+              "type": "uint32",
+              "id": 43
+            },
+            "create_at": {
+              "type": "int64",
+              "id": 44
+            },
+            "veteran_leave_days_tag": {
+              "type": "int32",
+              "id": 45
+            },
+            "selected_item_slots": {
+              "type": "uint32",
+              "id": 46,
+              "rule": "repeated"
+            },
+            "pre_veteran_type": {
+              "type": "int32",
+              "id": 47
+            },
+            "title": {
+              "type": "uint32",
+              "id": 48
+            },
+            "external_icon_info": {
+              "type": "F_proto_ExternalIconInfo",
+              "id": 49
+            },
+            "release_version": {
+              "type": "string",
+              "id": 50
+            },
+            "veteran_expire_time": {
+              "type": "uint64",
+              "id": 51
+            },
+            "show_br_rank": {
+              "type": "bool",
+              "id": 52
+            },
+            "show_cs_rank": {
+              "type": "bool",
+              "id": 53
+            },
+            "clan_id": {
+              "type": "uint64",
+              "id": 54
+            },
+            "clan_badge_id": {
+              "type": "uint32",
+              "id": 55
+            },
+            "custom_clan_badge": {
+              "type": "string",
+              "id": 56
+            },
+            "use_custom_clan_badge": {
+              "type": "bool",
+              "id": 57
+            },
+            "clan_frame_id": {
+              "type": "uint32",
+              "id": 58
+            },
+            "membership_state": {
+              "type": "bool",
+              "id": 60
+            },
+            "select_occupations": {
+              "type": "F_proto_OccupationSeasonInfo",
+              "id": 61,
+              "rule": "repeated"
+            },
+            "social_high_lights_with_basic_info": {
+              "type": "F_proto_SocialHighLightsWithSocialBasicInfo",
+              "id": 63
+            },
+            "ab_test_choices": {
+              "type": "F_proto_AbTestChoice",
+              "id": 64,
+              "rule": "repeated"
+            },
+            "item_tag_info": {
+              "type": "F_proto_ItemTagInfo",
+              "id": 65,
+              "rule": "repeated"
+            },
+            "rank_sort": {
+              "type": "uint32",
+              "id": 66
+            },
+            "cs_rank_sort": {
+              "type": "uint32",
+              "id": 67
+            },
+            "hippo_rank": {
+              "type": "uint32",
+              "id": 68
+            },
+            "hippo_ranking_points": {
+              "type": "uint32",
+              "id": 69
+            },
+            "hippo_max_rank": {
+              "type": "uint32",
+              "id": 70
+            },
+            "show_hippo_rank": {
+              "type": "bool",
+              "id": 71
+            },
+            "hippo_total_profit": {
+              "type": "uint32",
+              "id": 72
+            },
+            "hippo_total_worth": {
+              "type": "uint32",
+              "id": 73
+            },
+            "mode_stats_infos": {
+              "type": "F_proto_ModeStatsInfo",
+              "id": 74,
+              "rule": "repeated"
+            },
+            "badge_info": {
+              "type": "F_proto_BadgeInfo",
+              "id": 75
+            },
+            "prime_privilege_detail": {
+              "type": "F_proto_PrimePrivilegeDetail",
+              "id": 76
+            },
+            "cs_peak_points": {
+              "type": "uint32",
+              "id": 77
+            },
+            "display_cs_peak_point": {
+              "type": "bool",
+              "id": 78
+            },
+            "cs_peak_tournament_rank_pos": {
+              "type": "uint32",
+              "id": 79
+            },
+            "avatar_frame": {
+              "type": "uint32",
+              "id": 80
+            }
+          }
+        },
+        "F_proto_AccountPrefers": {
+          "fields": {
+            "hide_my_lobby": {
+              "type": "bool",
+              "id": 3
+            },
+            "pregame_show_choices": {
+              "type": "uint32",
+              "id": 4,
+              "rule": "repeated"
+            },
+            "br_pregame_show_choices": {
+              "type": "uint32",
+              "id": 5,
+              "rule": "repeated"
+            },
+            "hide_personal_info": {
+              "type": "bool",
+              "id": 6
+            },
+            "disable_friend_spectate": {
+              "type": "bool",
+              "id": 7
+            },
+            "hide_occupation": {
+              "type": "bool",
+              "id": 8
+            }
+          }
+        },
+        "F_proto_ExternalIconInfo": {
+          "fields": {
+            "external_icon": {
+              "type": "string",
+              "id": 1
+            },
+            "status": {
+              "type": "int32",
+              "id": 2
+            },
+            "show_type": {
+              "type": "int32",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_OccupationSeasonInfo": {
+          "fields": {
+            "season_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "game_mode": {
+              "type": "uint32",
+              "id": 2
+            },
+            "info": {
+              "type": "F_proto_OccupationInfo",
+              "id": 3
+            },
+            "match_mode": {
+              "type": "uint32",
+              "id": 4
+            },
+            "extend_val": {
+              "type": "uint32",
+              "id": 5
+            }
+          }
+        },
+        "F_proto_OccupationInfo": {
+          "fields": {
+            "occupation_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "scores": {
+              "type": "uint64",
+              "id": 2
+            },
+            "proficients": {
+              "type": "uint64",
+              "id": 3
+            },
+            "proficient_lv": {
+              "type": "uint32",
+              "id": 4
+            },
+            "is_select": {
+              "type": "bool",
+              "id": 5
+            }
+          }
+        },
+        "F_proto_SocialHighLightsWithSocialBasicInfo": {
+          "fields": {
+            "social_high_lights": {
+              "type": "F_proto_SocialHighLight",
+              "id": 1,
+              "rule": "repeated"
+            },
+            "social_basic_info": {
+              "type": "F_proto_SocialBasicInfo",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_SocialHighLight": {
+          "fields": {
+            "high_light": {
+              "type": "int32",
+              "id": 1
+            },
+            "expire_at": {
+              "type": "int64",
+              "id": 2
+            },
+            "value": {
+              "type": "uint32",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_SocialBasicInfo": {
+          "fields": {
+            "account_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "gender": {
+              "type": "int32",
+              "id": 2
+            },
+            "language": {
+              "type": "int32",
+              "id": 3
+            },
+            "time_online": {
+              "type": "int32",
+              "id": 4
+            },
+            "time_active": {
+              "type": "int32",
+              "id": 5
+            },
+            "battle_tag": {
+              "type": "int32",
+              "id": 6,
+              "rule": "repeated"
+            },
+            "social_tag": {
+              "type": "int32",
+              "id": 7,
+              "rule": "repeated"
+            },
+            "mode_prefer": {
+              "type": "int32",
+              "id": 8
+            },
+            "signature": {
+              "type": "string",
+              "id": 9
+            },
+            "rank_show": {
+              "type": "int32",
+              "id": 10
+            },
+            "battle_tag_count": {
+              "type": "uint32",
+              "id": 11,
+              "rule": "repeated"
+            },
+            "signature_ban_expire_time": {
+              "type": "int64",
+              "id": 13
+            },
+            "leaderboard_titles": {
+              "type": "F_proto_LeaderboardTitleInfo",
+              "id": 14
+            }
+          }
+        },
+        "F_proto_LeaderboardTitleInfo": {
+          "fields": {
+            "weapon_power_title_info": {
+              "type": "F_proto_WeaponPowerTitleInfo",
+              "id": 1,
+              "rule": "repeated"
+            },
+            "guild_war_title_info": {
+              "type": "F_proto_GuildWarTitleInfo",
+              "id": 2,
+              "rule": "repeated"
+            },
+            "ranking_title_info": {
+              "type": "F_proto_RankingTitleInfo",
+              "id": 3,
+              "rule": "repeated"
+            },
+            "title_first_receive": {
+              "type": "bool",
+              "id": 4
+            },
+            "cs_peak_title_info": {
+              "type": "F_proto_CSPeakTitleInfo",
+              "id": 5,
+              "rule": "repeated"
+            },
+            "peak_title_first_receive": {
+              "type": "bool",
+              "id": 6
+            }
+          }
+        },
+        "F_proto_WeaponPowerTitleInfo": {
+          "fields": {
+            "region": {
+              "type": "string",
+              "id": 1
+            },
+            "title_cfg_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "leaderboard_id": {
+              "type": "uint64",
+              "id": 3
+            },
+            "weapon_id": {
+              "type": "uint32",
+              "id": 4
+            },
+            "rank": {
+              "type": "uint32",
+              "id": 5
+            },
+            "expire_time": {
+              "type": "int64",
+              "id": 6
+            },
+            "reward_time": {
+              "type": "int64",
+              "id": 7
+            }
+          }
+        },
+        "F_proto_GuildWarTitleInfo": {
+          "fields": {
+            "region": {
+              "type": "string",
+              "id": 1
+            },
+            "clan_id": {
+              "type": "uint64",
+              "id": 2
+            },
+            "title_cfg_id": {
+              "type": "uint32",
+              "id": 3
+            },
+            "leaderboard_id": {
+              "type": "uint64",
+              "id": 4
+            },
+            "rank": {
+              "type": "uint32",
+              "id": 5
+            },
+            "expire_time": {
+              "type": "int64",
+              "id": 6
+            },
+            "reward_time": {
+              "type": "int64",
+              "id": 7
+            },
+            "is_equipped": {
+              "type": "bool",
+              "id": 8
+            }
+          }
+        },
+        "F_proto_RankingTitleInfo": {
+          "fields": {
+            "region": {
+              "type": "string",
+              "id": 1
+            },
+            "title_cfg_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "leaderboard_id": {
+              "type": "uint64",
+              "id": 3
+            },
+            "rank": {
+              "type": "uint32",
+              "id": 4
+            },
+            "expire_time": {
+              "type": "int64",
+              "id": 5
+            },
+            "reward_time": {
+              "type": "int64",
+              "id": 6
+            }
+          }
+        },
+        "F_proto_CSPeakTitleInfo": {
+          "fields": {
+            "region": {
+              "type": "string",
+              "id": 1
+            },
+            "title_cfg_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "leaderboard_id": {
+              "type": "uint64",
+              "id": 3
+            },
+            "rank": {
+              "type": "uint32",
+              "id": 4
+            },
+            "expire_time": {
+              "type": "int64",
+              "id": 5
+            },
+            "reward_time": {
+              "type": "int64",
+              "id": 6
+            }
+          }
+        },
+        "F_proto_AbTestChoice": {
+          "fields": {
+            "type": {
+              "type": "uint32",
+              "id": 1
+            },
+            "val": {
+              "type": "uint32",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_ItemTagInfo": {
+          "fields": {
+            "item_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "series_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "num_id": {
+              "type": "uint32",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_ModeStatsInfo": {
+          "fields": {
+            "game_mode": {
+              "type": "uint32",
+              "id": 1
+            },
+            "score": {
+              "type": "uint32",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_BadgeInfo": {
+          "fields": {
+            "badge_type": {
+              "type": "int32",
+              "id": 1
+            },
+            "sub_type": {
+              "type": "uint32",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_PrimePrivilegeDetail": {
+          "fields": {
+            "account_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "prime_level": {
+              "type": "uint32",
+              "id": 2
+            },
+            "privilege_id_list": {
+              "type": "int32",
+              "id": 3,
+              "rule": "repeated"
+            },
+            "monthly_points": {
+              "type": "int32",
+              "id": 4
+            },
+            "annually_points": {
+              "type": "int32",
+              "id": 5
+            },
+            "sum_points": {
+              "type": "int32",
+              "id": 6
+            },
+            "sharee_remain_times": {
+              "type": "uint32",
+              "id": 7
+            }
+          }
+        },
+        "F_proto_ClanApplicationReadInfo": {
+          "fields": {
+            "clan_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "viewer_id": {
+              "type": "uint64",
+              "id": 2
+            },
+            "applicant_id": {
+              "type": "uint64",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_CSReadClanApplicationsListReq": {
+          "fields": {
+            "clan_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "application_read_list": {
+              "type": "F_proto_ClanApplicationReadInfo",
+              "id": 2,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_CSProcessInviteToClanReq": {
+          "fields": {
+            "inviter_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "clan_id": {
+              "type": "uint64",
+              "id": 2
+            },
+            "is_clan_war_recruit": {
+              "type": "bool",
+              "id": 3
+            },
+            "is_admin": {
+              "type": "bool",
+              "id": 4
+            },
+            "invitee_id": {
+              "type": "uint64",
+              "id": 5
+            }
+          }
+        },
+        "F_proto_CSProcessInviteToClanRes": {
+          "fields": {
+            "clan_channel_secret": {
+              "type": "string",
+              "id": 1
+            },
+            "is_admin": {
+              "type": "bool",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_CSProcessJoinClanReq": {
+          "fields": {
+            "applicant_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "clan_id": {
+              "type": "uint64",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_CSGetClanMainPageInfoReq": {
+          "fields": {
+            "clan_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "need_members": {
+              "type": "bool",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_CSGetClanMainPageInfoRes": {
+          "fields": {
+            "clan_info": {
+              "type": "F_proto_ClanInfo",
+              "id": 1
+            },
+            "member_list": {
+              "type": "F_proto_ClanMemberWithAccountInfo",
+              "id": 2,
+              "rule": "repeated"
+            },
+            "activeness_records": {
+              "type": "F_proto_ClanActivenessRecord",
+              "id": 3,
+              "rule": "repeated"
+            },
+            "activeness_refresh_time": {
+              "type": "int64",
+              "id": 4
+            },
+            "claimed_act_award_level": {
+              "type": "uint32",
+              "id": 5,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_ClanInfo": {
+          "fields": {
+            "clan_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "clan_name": {
+              "type": "string",
+              "id": 2
+            },
+            "create_at": {
+              "type": "uint64",
+              "id": 3
+            },
+            "captain_id": {
+              "type": "uint64",
+              "id": 4
+            },
+            "clan_level": {
+              "type": "uint32",
+              "id": 5
+            },
+            "capacity": {
+              "type": "uint32",
+              "id": 6
+            },
+            "member_num": {
+              "type": "uint32",
+              "id": 7
+            },
+            "entry_level": {
+              "type": "uint32",
+              "id": 8
+            },
+            "entry_type": {
+              "type": "uint32",
+              "id": 9
+            },
+            "clan_logo": {
+              "type": "string",
+              "id": 10
+            },
+            "announcement": {
+              "type": "string",
+              "id": 11
+            },
+            "slogan": {
+              "type": "string",
+              "id": 12
+            },
+            "region": {
+              "type": "string",
+              "id": 13
+            },
+            "misc": {
+              "type": "string",
+              "id": 14
+            },
+            "vice_captains": {
+              "type": "string",
+              "id": 15
+            },
+            "honor_point": {
+              "type": "uint32",
+              "id": 16
+            },
+            "race_point": {
+              "type": "uint32",
+              "id": 17
+            },
+            "last_gain_rp_at": {
+              "type": "uint64",
+              "id": 18
+            },
+            "claim_rp_award_at": {
+              "type": "uint64",
+              "id": 19
+            },
+            "area_id": {
+              "type": "uint32",
+              "id": 20
+            },
+            "play_style": {
+              "type": "uint32",
+              "id": 21
+            },
+            "entry_rank": {
+              "type": "uint32",
+              "id": 22
+            },
+            "deputy_captain": {
+              "type": "uint64",
+              "id": 23
+            },
+            "clan_arms": {
+              "type": "uint32",
+              "id": 32
+            },
+            "clan_badge_id": {
+              "type": "uint32",
+              "id": 33
+            },
+            "unlocked_clan_badge_infos": {
+              "type": "F_proto_UnlockedClanBadgeInfo",
+              "id": 34,
+              "rule": "repeated"
+            },
+            "entry_cs_rank": {
+              "type": "uint32",
+              "id": 35
+            },
+            "total_activeness": {
+              "type": "uint32",
+              "id": 36
+            },
+            "weekly_activeness": {
+              "type": "uint32",
+              "id": 37
+            },
+            "pre_clan_level": {
+              "type": "uint32",
+              "id": 38
+            },
+            "week_id": {
+              "type": "uint32",
+              "id": 39
+            },
+            "last_buy_promo_time": {
+              "type": "int64",
+              "id": 40
+            },
+            "frame_id": {
+              "type": "uint32",
+              "id": 41
+            },
+            "custom_badge": {
+              "type": "string",
+              "id": 42
+            },
+            "use_custom_badge": {
+              "type": "bool",
+              "id": 43
+            },
+            "last_modify_announce_at": {
+              "type": "int64",
+              "id": 44
+            },
+            "serial_inactive_num": {
+              "type": "uint32",
+              "id": 45
+            },
+            "is_certification": {
+              "type": "bool",
+              "id": 46
+            },
+            "best_title": {
+              "type": "F_proto_GuildWarTitleInfo",
+              "id": 47
+            },
+            "history_badge_id": {
+              "type": "uint32",
+              "id": 48
+            },
+            "guild_weekly_info": {
+              "type": "F_proto_GuildWeeklyInfo",
+              "id": 49
+            },
+            "privilege_expire_at": {
+              "type": "int64",
+              "id": 50
+            },
+            "privilege_claimed": {
+              "type": "bool",
+              "id": 51
+            },
+            "equipped_title": {
+              "type": "F_proto_GuildWarTitleInfo",
+              "id": 52
+            },
+            "guild_war_banned": {
+              "type": "bool",
+              "id": 53
+            },
+            "guild_tournament_banned": {
+              "type": "bool",
+              "id": 54
+            },
+            "guild_war_hacker_punishment": {
+              "type": "F_proto_GuildWarHackerPunishmentInfo",
+              "id": 55
+            }
+          }
+        },
+        "F_proto_UnlockedClanBadgeInfo": {
+          "fields": {
+            "clan_badge_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "expire_time": {
+              "type": "uint64",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_GuildWeeklyInfo": {
+          "fields": {
+            "last_week_activeness": {
+              "type": "uint32",
+              "id": 1
+            },
+            "last_week_start_timestamp": {
+              "type": "int64",
+              "id": 2
+            },
+            "last_week_end_timestamp": {
+              "type": "int64",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_GuildWarHackerPunishmentInfo": {
+          "fields": {
+            "hacker_account_ids": {
+              "type": "uint64",
+              "id": 1,
+              "rule": "repeated"
+            },
+            "hacker_nicknames": {
+              "type": "string",
+              "id": 2,
+              "rule": "repeated"
+            },
+            "rule_hacker_cnt": {
+              "type": "uint32",
+              "id": 3
+            },
+            "guild_war_score_reduce_rate": {
+              "type": "uint32",
+              "id": 4
+            },
+            "guild_war_banned": {
+              "type": "bool",
+              "id": 5
+            },
+            "punish_until": {
+              "type": "int64",
+              "id": 6
+            },
+            "tournament_banned": {
+              "type": "bool",
+              "id": 7
+            }
+          }
+        },
+        "F_proto_ClanMemberWithAccountInfo": {
+          "fields": {
+            "basic_info": {
+              "type": "F_proto_AccountInfoBasic",
+              "id": 1
+            },
+            "clan_id": {
+              "type": "uint64",
+              "id": 3
+            },
+            "member_type": {
+              "type": "uint32",
+              "id": 4
+            },
+            "join_at": {
+              "type": "uint64",
+              "id": 5
+            },
+            "region": {
+              "type": "string",
+              "id": 6
+            },
+            "honor_point": {
+              "type": "uint32",
+              "id": 7
+            },
+            "race_point": {
+              "type": "uint32",
+              "id": 8
+            },
+            "last_gain_rp_at": {
+              "type": "uint64",
+              "id": 9
+            },
+            "week_activeness": {
+              "type": "uint32",
+              "id": 10
+            },
+            "total_activeness": {
+              "type": "uint32",
+              "id": 11
+            },
+            "guild_war_total_point": {
+              "type": "uint32",
+              "id": 12
+            },
+            "personal_week_activeness": {
+              "type": "uint32",
+              "id": 13
+            },
+            "privilege_time_ranges": {
+              "type": "F_proto_TimeRange",
+              "id": 14,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_TimeRange": {
+          "fields": {
+            "start_time": {
+              "type": "int64",
+              "id": 1
+            },
+            "end_time": {
+              "type": "int64",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_ClanActivenessRecord": {
+          "fields": {
+            "account_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "activeness": {
+              "type": "uint32",
+              "id": 2
+            },
+            "source": {
+              "type": "int32",
+              "id": 3
+            },
+            "create_at": {
+              "type": "int64",
+              "id": 4
+            }
+          }
+        },
+        "F_proto_ClanMemberListWithAccountInfo": {
+          "fields": {
+            "member_list": {
+              "type": "F_proto_ClanMemberWithAccountInfo",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_CSJoinClanReq": {
+          "fields": {
+            "clan_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "application_type": {
+              "type": "int32",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_CSInviteToClanReq": {
+          "fields": {
+            "invitee_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "invitation_type": {
+              "type": "int32",
+              "id": 2
+            }
+          }
+        }
+      }
+    }
+  }
+}

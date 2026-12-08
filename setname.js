@@ -1,0 +1,10 @@
+const Database = require('./src/db/sqlite-compat');
+const db = new Database('data/accounts.db');
+const newName = '[FF0000][OWNER] [0009FF]KALLIXDEV';
+const row = db.prepare('SELECT state FROM accounts WHERE account_id = ?').get(10000004);
+const state = JSON.parse(row.state);
+state.nickname = newName;
+db.prepare('UPDATE accounts SET state = ?, nickname = ? WHERE account_id = ?').run(JSON.stringify(state), newName, 10000004);
+const checkState = JSON.parse(db.prepare('SELECT state FROM accounts WHERE account_id = ?').get(10000004).state);
+console.log('state nickname:', checkState.nickname);
+db.close();

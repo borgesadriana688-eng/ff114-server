@@ -1,0 +1,170 @@
+{
+  "301": {
+    "lower": 0,
+    "upper": 3,
+    "stars": 3,
+    "stage": 0,
+    "heroic": 321
+  },
+  "302": {
+    "lower": 3,
+    "upper": 6,
+    "stars": 3,
+    "stage": 0,
+    "heroic": 321
+  },
+  "303": {
+    "lower": 6,
+    "upper": 9,
+    "stars": 3,
+    "stage": 0,
+    "heroic": 321
+  },
+  "304": {
+    "lower": 9,
+    "upper": 13,
+    "stars": 4,
+    "stage": 0,
+    "heroic": 321
+  },
+  "305": {
+    "lower": 13,
+    "upper": 17,
+    "stars": 4,
+    "stage": 0,
+    "heroic": 321
+  },
+  "306": {
+    "lower": 17,
+    "upper": 21,
+    "stars": 4,
+    "stage": 0,
+    "heroic": 321
+  },
+  "307": {
+    "lower": 21,
+    "upper": 25,
+    "stars": 4,
+    "stage": 0,
+    "heroic": 321
+  },
+  "308": {
+    "lower": 25,
+    "upper": 29,
+    "stars": 4,
+    "stage": 0,
+    "heroic": 321
+  },
+  "309": {
+    "lower": 29,
+    "upper": 33,
+    "stars": 4,
+    "stage": 0,
+    "heroic": 321
+  },
+  "310": {
+    "lower": 33,
+    "upper": 37,
+    "stars": 4,
+    "stage": 0,
+    "heroic": 321
+  },
+  "311": {
+    "lower": 37,
+    "upper": 42,
+    "stars": 5,
+    "stage": 0,
+    "heroic": 321
+  },
+  "312": {
+    "lower": 42,
+    "upper": 47,
+    "stars": 5,
+    "stage": 0,
+    "heroic": 321
+  },
+  "313": {
+    "lower": 47,
+    "upper": 52,
+    "stars": 5,
+    "stage": 0,
+    "heroic": 321
+  },
+  "314": {
+    "lower": 52,
+    "upper": 57,
+    "stars": 5,
+    "stage": 0,
+    "heroic": 321
+  },
+  "315": {
+    "lower": 57,
+    "upper": 62,
+    "stars": 5,
+    "stage": 0,
+    "heroic": 321
+  },
+  "316": {
+    "lower": 62,
+    "upper": 67,
+    "stars": 5,
+    "stage": 0,
+    "heroic": 321
+  },
+  "317": {
+    "lower": 67,
+    "upper": 72,
+    "stars": 5,
+    "stage": 0,
+    "heroic": 321
+  },
+  "318": {
+    "lower": 72,
+    "upper": 77,
+    "stars": 5,
+    "stage": 0,
+    "heroic": 321
+  },
+  "319": {
+    "lower": 77,
+    "upper": 82,
+    "stars": 5,
+    "stage": 0,
+    "heroic": 321
+  },
+  "320": {
+    "lower": 82,
+    "upper": 87,
+    "stars": 5,
+    "stage": 0,
+    "heroic": 321
+  },
+  "321": {
+    "lower": 87,
+    "upper": 111,
+    "stars": 24,
+    "stage": 1,
+    "heroic": 321
+  },
+  "322": {
+    "lower": 112,
+    "upper": 136,
+    "stars": 24,
+    "stage": 2,
+    "heroic": 321
+  },
+  "323": {
+    "lower": 137,
+    "upper": 186,
+    "stars": 49,
+    "stage": 3,
+    "heroic": 321
+  },
+  "324": {
+    "lower": 187,
+    "upper": 1086,
+    "stars": 0,
+    "stage": 4,
+    "heroic": 321
+  }
+}

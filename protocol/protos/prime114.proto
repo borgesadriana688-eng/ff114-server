@@ -1,0 +1,168 @@
+syntax = "proto3";
+package wingprime;
+
+import "proto.proto";
+
+// Campos/tags recuperados do cliente 1.114.1.
+message Empty {}
+
+message AccountReq {
+  bool check_festival_reward = 1;
+}
+
+message FestivalAward {
+  repeated uint32 festival_id = 1;
+  proto.ExchangeChangeData data = 2;
+}
+
+message AccountRes {
+  uint32 curr_level = 1;
+  uint32 highest_level = 2;
+  int64 last_gain_points_time = 3;
+  uint32 month_id = 4;
+  int32 prime_points = 5;
+  repeated uint32 privilege_hidden_list = 6;
+  uint32 sharee_remain_times = 7;
+  uint32 lv_before_last_change = 9;
+  FestivalAward festival_award = 10;
+  int32 prime_event_gems = 11;
+}
+
+message Settings {
+  repeated int32 privilege_hidden_list = 1;
+}
+
+message FestivalInfo {
+  uint32 festival_id = 1;
+  bool is_received = 2;
+}
+
+message FestivalRes {
+  uint32 birth_month = 1;
+  uint32 birth_day = 2;
+  repeated FestivalInfo festival_award_info = 3;
+}
+
+message BirthdayReq {
+  uint32 birth_month = 1;
+  uint32 birth_day = 2;
+}
+
+message BirthdayRes {
+  FestivalAward festival_award = 1;
+}
+
+message GuideReq {
+  repeated uint32 update_guides = 1;
+  repeated uint32 update_ingame_guides = 2;
+}
+
+message GuideRes {
+  repeated uint32 triggered_guides = 1;
+  repeated uint32 triggered_ingame_guides = 2;
+}
+
+message StoreReq {
+  string language = 1;
+}
+
+message PrimeStoreDesc {
+  uint32 store_id = 1;
+  int64 start_timestamp = 2;
+  int64 end_timestamp = 3;
+  uint32 giver_level = 4;
+  uint32 receiver_level = 5;
+  uint32 gift_time_limited = 6;
+  uint32 gift_num_limited = 7;
+}
+
+message PrimeStoreItemDesc {
+  uint32 store_id = 1;
+  uint32 commodity_id = 2;
+  uint32 item_type = 3;
+  uint32 item_id = 4;
+  uint32 sort_id = 5;
+  uint32 award_num = 6;
+  uint32 award_time = 7;
+  uint32 coins_price = 8;
+  uint32 gems_price = 9;
+  uint32 discount_price = 10;
+  string tag_key = 11;
+  string language = 12;
+  string image_url = 13;
+  uint32 return_type = 14;
+  uint32 return_id = 15;
+  uint32 return_num = 16;
+  uint32 purchase_times = 17;
+}
+
+message StoreRes {
+  PrimeStoreDesc prime_store_desc = 1;
+  repeated PrimeStoreItemDesc prime_store_items = 2;
+  repeated PrimeStoreItemDesc prime_gift_store_items = 3;
+}
+
+message StoreMultipleReq {
+  string language = 1;
+  bool is_veteran = 2;
+  bool is_starter = 3;
+  bool is_prime = 4;
+}
+
+message StoreMultipleRes {
+  bytes store_res = 1;
+  bytes gift_store_res = 2;
+  bytes gift_store_details_res = 3;
+  bytes exchange_store_res = 4;
+  bytes discount_store_desc_res = 5;
+  bytes veteran_store_desc_res = 6;
+  bytes starter_store_desc_res = 7;
+  StoreRes prime_store_res = 8;
+}
+
+message PurchaseReq {
+  uint32 store_id = 1;
+  uint32 commodity_id = 2;
+  uint64 trans_id = 3;
+  bool is_gem_cost = 4;
+  uint32 price = 5;
+  uint32 voucher_id = 6;
+}
+
+message PurchaseRes {
+  proto.ExchangeChangeData data = 1;
+  uint32 purchase_times = 2;
+}
+
+message GiftReq {
+  repeated uint64 receiver_account_ids = 1;
+  uint32 buddy_type = 2;
+  uint32 commodity_id = 3;
+  string message_content = 4;
+  uint32 currency_type = 5;
+  uint64 clan_id = 6;
+  uint32 commodity_cnt = 7;
+  uint32 voucher_id = 8;
+  uint32 source = 9;
+  uint32 friend_intimacy_add = 10;
+  uint32 unit_price = 11;
+  bool is_wishlist = 12;
+  bool has_wishlist = 13;
+  uint32 cur_intimacy = 14;
+}
+
+message GiftRes {
+  repeated uint64 remove_ids = 1;
+  uint32 send_gift_times_today = 2;
+}
+
+message PointsChangeNtf {
+  int32 prime_points = 1;
+  int32 prime_points_delta = 2;
+  uint32 curr_level = 3;
+  int64 last_gain_time_stamp = 4;
+  uint32 month_id = 5;
+  bool upgrade = 6;
+  uint32 lv_before_last_change = 7;
+  int32 prime_event_gems = 8;
+}

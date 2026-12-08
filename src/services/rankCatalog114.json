@@ -1,0 +1,438 @@
+{
+  "br": [
+    {
+      "value": 301,
+      "label": "Bronze I",
+      "engineTier": 1,
+      "nameKey": "TXT_RANK_MEDAL_NAME_1_1",
+      "icon": "Icon_Rank_Medal_1_1_S",
+      "bigIcon": "Icon_Rank_Medal_1_1"
+    },
+    {
+      "value": 302,
+      "label": "Bronze II",
+      "engineTier": 2,
+      "nameKey": "TXT_RANK_MEDAL_NAME_1_2",
+      "icon": "Icon_Rank_Medal_1_2_S",
+      "bigIcon": "Icon_Rank_Medal_1_2"
+    },
+    {
+      "value": 303,
+      "label": "Bronze III",
+      "engineTier": 3,
+      "nameKey": "TXT_RANK_MEDAL_NAME_1_3",
+      "icon": "Icon_Rank_Medal_1_3_S",
+      "bigIcon": "Icon_Rank_Medal_1_3"
+    },
+    {
+      "value": 304,
+      "label": "Prata I",
+      "engineTier": 4,
+      "nameKey": "TXT_RANK_MEDAL_NAME_2_1",
+      "icon": "Icon_Rank_Medal_2_1_S",
+      "bigIcon": "Icon_Rank_Medal_2_1"
+    },
+    {
+      "value": 305,
+      "label": "Prata II",
+      "engineTier": 5,
+      "nameKey": "TXT_RANK_MEDAL_NAME_2_2",
+      "icon": "Icon_Rank_Medal_2_2_S",
+      "bigIcon": "Icon_Rank_Medal_2_2"
+    },
+    {
+      "value": 306,
+      "label": "Prata III",
+      "engineTier": 6,
+      "nameKey": "TXT_RANK_MEDAL_NAME_2_3",
+      "icon": "Icon_Rank_Medal_2_3_S",
+      "bigIcon": "Icon_Rank_Medal_2_3"
+    },
+    {
+      "value": 307,
+      "label": "Ouro I",
+      "engineTier": 7,
+      "nameKey": "TXT_RANK_MEDAL_NAME_3_1",
+      "icon": "Icon_Rank_Medal_3_1_S",
+      "bigIcon": "Icon_Rank_Medal_3_1"
+    },
+    {
+      "value": 308,
+      "label": "Ouro II",
+      "engineTier": 8,
+      "nameKey": "TXT_RANK_MEDAL_NAME_3_2",
+      "icon": "Icon_Rank_Medal_3_2_S",
+      "bigIcon": "Icon_Rank_Medal_3_2"
+    },
+    {
+      "value": 309,
+      "label": "Ouro III",
+      "engineTier": 9,
+      "nameKey": "TXT_RANK_MEDAL_NAME_3_3",
+      "icon": "Icon_Rank_Medal_3_3_S",
+      "bigIcon": "Icon_Rank_Medal_3_3"
+    },
+    {
+      "value": 310,
+      "label": "Ouro IV",
+      "engineTier": 10,
+      "nameKey": "TXT_RANK_MEDAL_NAME_3_4",
+      "icon": "Icon_Rank_Medal_3_4_S",
+      "bigIcon": "Icon_Rank_Medal_3_4"
+    },
+    {
+      "value": 311,
+      "label": "Platina I",
+      "engineTier": 11,
+      "nameKey": "TXT_RANK_MEDAL_NAME_4_1",
+      "icon": "Icon_Rank_Medal_4_1_S",
+      "bigIcon": "Icon_Rank_Medal_4_1"
+    },
+    {
+      "value": 312,
+      "label": "Platina II",
+      "engineTier": 12,
+      "nameKey": "TXT_RANK_MEDAL_NAME_4_2",
+      "icon": "Icon_Rank_Medal_4_2_S",
+      "bigIcon": "Icon_Rank_Medal_4_2"
+    },
+    {
+      "value": 313,
+      "label": "Platina III",
+      "engineTier": 13,
+      "nameKey": "TXT_RANK_MEDAL_NAME_4_3",
+      "icon": "Icon_Rank_Medal_4_3_S",
+      "bigIcon": "Icon_Rank_Medal_4_3"
+    },
+    {
+      "value": 314,
+      "label": "Platina IV",
+      "engineTier": 14,
+      "nameKey": "TXT_RANK_MEDAL_NAME_4_4",
+      "icon": "Icon_Rank_Medal_4_4_S",
+      "bigIcon": "Icon_Rank_Medal_4_4"
+    },
+    {
+      "value": 315,
+      "label": "Platina V",
+      "engineTier": 14,
+      "nameKey": "T_48_ZF_RANK_MEDAL_NAME_4_5",
+      "icon": "Icon_Rank_Medal_4_5_S",
+      "bigIcon": "Icon_Rank_Medal_4_5"
+    },
+    {
+      "value": 316,
+      "label": "Diamante I",
+      "engineTier": 15,
+      "nameKey": "TXT_RANK_MEDAL_NAME_5_1",
+      "icon": "Icon_Rank_Medal_5_1_S",
+      "bigIcon": "Icon_Rank_Medal_5_1"
+    },
+    {
+      "value": 317,
+      "label": "Diamante II",
+      "engineTier": 16,
+      "nameKey": "TXT_RANK_MEDAL_NAME_5_2",
+      "icon": "Icon_Rank_Medal_5_2_S",
+      "bigIcon": "Icon_Rank_Medal_5_2"
+    },
+    {
+      "value": 318,
+      "label": "Diamante III",
+      "engineTier": 17,
+      "nameKey": "TXT_RANK_MEDAL_NAME_5_3",
+      "icon": "Icon_Rank_Medal_5_3_S",
+      "bigIcon": "Icon_Rank_Medal_5_3"
+    },
+    {
+      "value": 319,
+      "label": "Diamante IV",
+      "engineTier": 18,
+      "nameKey": "TXT_RANK_MEDAL_NAME_5_4",
+      "icon": "Icon_Rank_Medal_5_4_S",
+      "bigIcon": "Icon_Rank_Medal_5_4"
+    },
+    {
+      "value": 320,
+      "label": "Diamante V",
+      "engineTier": 18,
+      "nameKey": "T_48_ZF_RANK_MEDAL_NAME_5_5",
+      "icon": "Icon_Rank_Medal_5_5_S",
+      "bigIcon": "Icon_Rank_Medal_5_5"
+    },
+    {
+      "value": 321,
+      "label": "Mestre I",
+      "engineTier": 19,
+      "nameKey": "TXT_RANK_MEDAL_NAME_6_1",
+      "icon": "Icon_Rank_Medal_6_S",
+      "bigIcon": "Icon_Rank_Medal_6"
+    },
+    {
+      "value": 322,
+      "label": "Mestre II",
+      "engineTier": 20,
+      "nameKey": "TXT_RANK_MEDAL_NAME_6_1",
+      "icon": "Icon_Rank_Medal_6_S",
+      "bigIcon": "Icon_Rank_Medal_6"
+    },
+    {
+      "value": 323,
+      "label": "Mestre Elite III",
+      "engineTier": 21,
+      "nameKey": "T_41_LYF_RANK_SUPERHEROIC",
+      "icon": "Icon_Rank_Medal_6_1_S",
+      "bigIcon": "Icon_Rank_Medal_6_1"
+    },
+    {
+      "value": 324,
+      "label": "Mestre Elite IV",
+      "engineTier": 22,
+      "nameKey": "T_41_LYF_RANK_SUPERHEROIC",
+      "icon": "Icon_Rank_Medal_6_1_S",
+      "bigIcon": "Icon_Rank_Medal_6_1"
+    },
+    {
+      "value": 325,
+      "label": "Mestre Elite V",
+      "engineTier": 26,
+      "nameKey": "T_41_LYF_RANK_SUPERHEROIC",
+      "icon": "Icon_Rank_Medal_6_1_S",
+      "bigIcon": "Icon_Rank_Medal_6_1"
+    },
+    {
+      "value": 326,
+      "label": "Desafiante I",
+      "engineTier": 27,
+      "nameKey": "T_31_YF_RANK_MASTER",
+      "icon": "Icon_Rank_Medal_8_S",
+      "bigIcon": "Icon_Rank_Medal_8"
+    },
+    {
+      "value": 327,
+      "label": "Desafiante II",
+      "engineTier": 28,
+      "nameKey": "T_31_YF_RANK_MASTER",
+      "icon": "Icon_Rank_Medal_8_S",
+      "bigIcon": "Icon_Rank_Medal_8"
+    },
+    {
+      "value": 328,
+      "label": "Desafiante Elite III",
+      "engineTier": 29,
+      "nameKey": "T_41_LYF_RANK_SUPERMASTER",
+      "icon": "Icon_Rank_Medal_8_1_S",
+      "bigIcon": "Icon_Rank_Medal_8_1"
+    },
+    {
+      "value": 329,
+      "label": "Desafiante Elite IV",
+      "engineTier": 30,
+      "nameKey": "T_41_LYF_RANK_SUPERMASTER",
+      "icon": "Icon_Rank_Medal_8_1_S",
+      "bigIcon": "Icon_Rank_Medal_8_1"
+    },
+    {
+      "value": 330,
+      "label": "Desafiante Elite V",
+      "engineTier": 30,
+      "nameKey": "T_41_LYF_RANK_SUPERMASTER",
+      "icon": "Icon_Rank_Medal_8_1_S",
+      "bigIcon": "Icon_Rank_Medal_8_1"
+    }
+  ],
+  "cs": [
+    {
+      "value": 301,
+      "label": "Bronze I",
+      "engineTier": 1,
+      "nameKey": "TXT_RANK_MEDAL_NAME_1_1",
+      "icon": "Icon_CSRank_Medal_1_1_S",
+      "bigIcon": "Icon_CSRank_Medal_1_1"
+    },
+    {
+      "value": 302,
+      "label": "Bronze II",
+      "engineTier": 2,
+      "nameKey": "TXT_RANK_MEDAL_NAME_1_2",
+      "icon": "Icon_CSRank_Medal_1_2_S",
+      "bigIcon": "Icon_CSRank_Medal_1_2"
+    },
+    {
+      "value": 303,
+      "label": "Bronze III",
+      "engineTier": 3,
+      "nameKey": "TXT_RANK_MEDAL_NAME_1_3",
+      "icon": "Icon_CSRank_Medal_1_3_S",
+      "bigIcon": "Icon_CSRank_Medal_1_3"
+    },
+    {
+      "value": 304,
+      "label": "Prata I",
+      "engineTier": 4,
+      "nameKey": "TXT_RANK_MEDAL_NAME_2_1",
+      "icon": "Icon_CSRank_Medal_2_1_S",
+      "bigIcon": "Icon_CSRank_Medal_2_1"
+    },
+    {
+      "value": 305,
+      "label": "Prata II",
+      "engineTier": 5,
+      "nameKey": "TXT_RANK_MEDAL_NAME_2_2",
+      "icon": "Icon_CSRank_Medal_2_2_S",
+      "bigIcon": "Icon_CSRank_Medal_2_2"
+    },
+    {
+      "value": 306,
+      "label": "Prata III",
+      "engineTier": 6,
+      "nameKey": "TXT_RANK_MEDAL_NAME_2_3",
+      "icon": "Icon_CSRank_Medal_2_3_S",
+      "bigIcon": "Icon_CSRank_Medal_2_3"
+    },
+    {
+      "value": 307,
+      "label": "Ouro I",
+      "engineTier": 7,
+      "nameKey": "TXT_RANK_MEDAL_NAME_3_1",
+      "icon": "Icon_CSRank_Medal_3_1_S",
+      "bigIcon": "Icon_CSRank_Medal_3_1"
+    },
+    {
+      "value": 308,
+      "label": "Ouro II",
+      "engineTier": 8,
+      "nameKey": "TXT_RANK_MEDAL_NAME_3_2",
+      "icon": "Icon_CSRank_Medal_3_2_S",
+      "bigIcon": "Icon_CSRank_Medal_3_2"
+    },
+    {
+      "value": 309,
+      "label": "Ouro III",
+      "engineTier": 9,
+      "nameKey": "TXT_RANK_MEDAL_NAME_3_3",
+      "icon": "Icon_CSRank_Medal_3_3_S",
+      "bigIcon": "Icon_CSRank_Medal_3_3"
+    },
+    {
+      "value": 310,
+      "label": "Ouro IV",
+      "engineTier": 10,
+      "nameKey": "TXT_RANK_MEDAL_NAME_3_4",
+      "icon": "Icon_CSRank_Medal_3_4_S",
+      "bigIcon": "Icon_CSRank_Medal_3_4"
+    },
+    {
+      "value": 311,
+      "label": "Platina I",
+      "engineTier": 11,
+      "nameKey": "TXT_RANK_MEDAL_NAME_4_1",
+      "icon": "Icon_CSRank_Medal_4_1_S",
+      "bigIcon": "Icon_CSRank_Medal_4_1"
+    },
+    {
+      "value": 312,
+      "label": "Platina II",
+      "engineTier": 12,
+      "nameKey": "TXT_RANK_MEDAL_NAME_4_2",
+      "icon": "Icon_CSRank_Medal_4_2_S",
+      "bigIcon": "Icon_CSRank_Medal_4_2"
+    },
+    {
+      "value": 313,
+      "label": "Platina III",
+      "engineTier": 13,
+      "nameKey": "TXT_RANK_MEDAL_NAME_4_3",
+      "icon": "Icon_CSRank_Medal_4_3_S",
+      "bigIcon": "Icon_CSRank_Medal_4_3"
+    },
+    {
+      "value": 314,
+      "label": "Platina IV",
+      "engineTier": 14,
+      "nameKey": "TXT_RANK_MEDAL_NAME_4_4",
+      "icon": "Icon_CSRank_Medal_4_4_S",
+      "bigIcon": "Icon_CSRank_Medal_4_4"
+    },
+    {
+      "value": 315,
+      "label": "Platina V",
+      "engineTier": 14,
+      "nameKey": "T_48_ZF_RANK_MEDAL_NAME_4_5",
+      "icon": "Icon_CSRank_Medal_4_5_S",
+      "bigIcon": "Icon_CSRank_Medal_4_5"
+    },
+    {
+      "value": 316,
+      "label": "Diamante I",
+      "engineTier": 15,
+      "nameKey": "TXT_RANK_MEDAL_NAME_5_1",
+      "icon": "Icon_CSRank_Medal_5_1_S",
+      "bigIcon": "Icon_CSRank_Medal_5_1"
+    },
+    {
+      "value": 317,
+      "label": "Diamante II",
+      "engineTier": 16,
+      "nameKey": "TXT_RANK_MEDAL_NAME_5_2",
+      "icon": "Icon_CSRank_Medal_5_2_S",
+      "bigIcon": "Icon_CSRank_Medal_5_2"
+    },
+    {
+      "value": 318,
+      "label": "Diamante III",
+      "engineTier": 17,
+      "nameKey": "TXT_RANK_MEDAL_NAME_5_3",
+      "icon": "Icon_CSRank_Medal_5_3_S",
+      "bigIcon": "Icon_CSRank_Medal_5_3"
+    },
+    {
+      "value": 319,
+      "label": "Diamante IV",
+      "engineTier": 18,
+      "nameKey": "TXT_RANK_MEDAL_NAME_5_4",
+      "icon": "Icon_CSRank_Medal_5_4_S",
+      "bigIcon": "Icon_CSRank_Medal_5_4"
+    },
+    {
+      "value": 320,
+      "label": "Diamante V",
+      "engineTier": 18,
+      "nameKey": "T_48_ZF_RANK_MEDAL_NAME_5_5",
+      "icon": "Icon_CSRank_Medal_5_5_S",
+      "bigIcon": "Icon_CSRank_Medal_5_5"
+    },
+    {
+      "value": 321,
+      "label": "Mestre",
+      "engineTier": 19,
+      "nameKey": "TXT_RANK_MEDAL_NAME_6_1",
+      "icon": "Icon_CSRank_Medal_6_S",
+      "bigIcon": "Icon_CSRank_Medal_6"
+    },
+    {
+      "value": 322,
+      "label": "Mestre Elite",
+      "engineTier": 23,
+      "nameKey": "T_41_LYF_RANK_SUPERHEROIC",
+      "icon": "Icon_CSRank_Medal_6_1_S",
+      "bigIcon": "Icon_CSRank_Medal_6_1"
+    },
+    {
+      "value": 323,
+      "label": "Desafiante",
+      "engineTier": 27,
+      "nameKey": "T_31_YF_RANK_MASTER",
+      "icon": "Icon_CSRank_Medal_8_S",
+      "bigIcon": "Icon_CSRank_Medal_8"
+    },
+    {
+      "value": 324,
+      "label": "Desafiante Elite",
+      "engineTier": 30,
+      "nameKey": "T_41_LYF_RANK_SUPERMASTER",
+      "icon": "Icon_CSRank_Medal_8_1_S",
+      "bigIcon": "Icon_CSRank_Medal_8_1"
+    }
+  ]
+}

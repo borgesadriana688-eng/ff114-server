@@ -1,0 +1,67 @@
+{
+  "name": "free-fire-server",
+  "version": "1.0.0",
+  "description": "A Free Fire server emulator",
+  "keywords": [
+    "free-fire",
+    "free",
+    "fire",
+    "garena"
+  ],
+  "license": "ISC",
+  "author": "lugami",
+  "type": "commonjs",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "live": "node src/servers/live.js",
+    "login": "node src/servers/login.js",
+    "main": "node src/servers/main.js",
+    "tcp": "node src/servers/tcp.js",
+    "settlement": "node src/servers/settlement.js",
+    "matchmaker": "node src/servers/matchmaker.js",
+    "match-server-build": "sh match-server/build-termux.sh",
+    "match-server": "sh match-server/run-termux.sh",
+    "admin": "node scripts/admin.js",
+    "dev": "nodemon --watch src --watch config --exec node src/server.js",
+    "migrate": "node src/db/migrate.js",
+    "migrate-data": "node src/db/migrate-data.js",
+    "backfill-friends": "node scripts/backfill-friends.js",
+    "repo-smoke": "node scripts/repo-smoke.js",
+    "settle-smoke": "node scripts/settle-smoke.js",
+    "leader-smoke": "node scripts/leader-smoke.js",
+    "room-smoke": "node scripts/room-smoke.js",
+    "roomsettings-smoke": "node scripts/roomsettings-smoke.js",
+    "training-smoke": "node scripts/training-smoke.js",
+    "csadvanced-smoke": "node scripts/csadvanced-smoke.js",
+    "lint": "eslint . --ext .js",
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.2",
+    "express-async-errors": "^3.1.1",
+    "express-rate-limit": "^6.7.0",
+    "helmet": "^6.0.1",
+    "http-errors": "^2.0.0",
+    "ioredis": "^5.11.1",
+    "morgan": "^1.10.0",
+    "pg": "^8.22.0",
+    "protobufjs": "^7.4.0",
+    "redis": "^6.3.1",
+    "winston": "^3.8.2"
+  },
+  "devDependencies": {
+    "eslint": "^8.41.0",
+    "nodemon": "^2.0.22",
+    "prettier": "^2.8.8"
+  },
+  "directories": {
+    "doc": "docs"
+  }
+}

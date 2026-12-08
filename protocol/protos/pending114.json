@@ -1,0 +1,2494 @@
+{
+  "nested": {
+    "wingpending": {
+      "nested": {
+        "F_proto_CSPlayerCSRankingSeasonStatsHistoryRes": {
+          "fields": {
+            "histories": {
+              "type": "F_proto_CSPlayerCSStatHistory",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_CSPlayerCSStatHistory": {
+          "fields": {
+            "history_season_info": {
+              "type": "F_proto_HistorySeasonOpenInfo",
+              "id": 1
+            },
+            "history_rank_info": {
+              "type": "F_proto_PlayerHistorySeasonRankInfo",
+              "id": 2
+            },
+            "history_stat": {
+              "type": "F_proto_CSPlayerCSRankingSeasonStatsRes",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_CSPlayerCSRankingSeasonStatsRes": {
+          "fields": {
+            "season_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "ranking_stats": {
+              "type": "F_proto_AccountInfoWithTCStats",
+              "id": 16
+            }
+          }
+        },
+        "F_proto_AccountInfoWithTCStats": {
+          "fields": {
+            "account_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "games_played": {
+              "type": "uint32",
+              "id": 2
+            },
+            "wins": {
+              "type": "uint32",
+              "id": 3
+            },
+            "kills": {
+              "type": "uint32",
+              "id": 4
+            },
+            "detailed_stats": {
+              "type": "F_proto_DetailedTCStats",
+              "id": 5
+            }
+          }
+        },
+        "F_proto_DetailedTCStats": {
+          "fields": {
+            "mvp_count": {
+              "type": "uint32",
+              "id": 1
+            },
+            "double_kills": {
+              "type": "uint32",
+              "id": 2
+            },
+            "triple_kills": {
+              "type": "uint32",
+              "id": 3
+            },
+            "four_kills": {
+              "type": "uint32",
+              "id": 4
+            },
+            "damage": {
+              "type": "uint32",
+              "id": 5
+            },
+            "head_shot_kills": {
+              "type": "uint32",
+              "id": 6
+            },
+            "knock_downs": {
+              "type": "uint32",
+              "id": 7
+            },
+            "revivals": {
+              "type": "uint32",
+              "id": 8
+            },
+            "assists": {
+              "type": "uint32",
+              "id": 9
+            },
+            "deaths": {
+              "type": "uint32",
+              "id": 10
+            },
+            "streak_wins": {
+              "type": "uint32",
+              "id": 11
+            },
+            "throwing_kills": {
+              "type": "uint32",
+              "id": 12
+            },
+            "one_game_most_damage": {
+              "type": "uint32",
+              "id": 13
+            },
+            "one_game_most_kills": {
+              "type": "uint32",
+              "id": 14
+            },
+            "rating_points": {
+              "type": "double",
+              "id": 15
+            },
+            "rating_enabled_games": {
+              "type": "uint32",
+              "id": 16
+            },
+            "headshot_count": {
+              "type": "uint32",
+              "id": 17
+            },
+            "hit_count": {
+              "type": "uint32",
+              "id": 18
+            }
+          }
+        },
+        "F_proto_PlayerHistorySeasonRankInfo": {
+          "fields": {
+            "season": {
+              "type": "uint32",
+              "id": 1
+            },
+            "rank": {
+              "type": "uint32",
+              "id": 2
+            },
+            "max_rank": {
+              "type": "uint32",
+              "id": 3
+            },
+            "peak_rank_pos": {
+              "type": "uint32",
+              "id": 4
+            },
+            "ranking_points": {
+              "type": "uint32",
+              "id": 5
+            },
+            "star": {
+              "type": "uint32",
+              "id": 6
+            },
+            "max_rank_sort": {
+              "type": "uint32",
+              "id": 7
+            },
+            "rank_master_level": {
+              "type": "uint32",
+              "id": 8
+            },
+            "most_top_pos": {
+              "type": "uint32",
+              "id": 9
+            },
+            "max_rank_master_level": {
+              "type": "uint32",
+              "id": 10
+            }
+          }
+        },
+        "F_proto_HistorySeasonOpenInfo": {
+          "fields": {
+            "season": {
+              "type": "uint32",
+              "id": 1
+            },
+            "open_time": {
+              "type": "int64",
+              "id": 2
+            },
+            "end_time": {
+              "type": "int64",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_CSPlayerCSRankingSeasonStatsHistoryReq": {
+          "fields": {
+            "season_from": {
+              "type": "uint32",
+              "id": 1
+            },
+            "season_to": {
+              "type": "uint32",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_CSPlayerRankingSeasonStatsHistoryRes": {
+          "fields": {
+            "histories": {
+              "type": "F_proto_CSPlayerStatHistory",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_CSPlayerStatHistory": {
+          "fields": {
+            "history_season_info": {
+              "type": "F_proto_HistorySeasonOpenInfo",
+              "id": 1
+            },
+            "history_rank_info": {
+              "type": "F_proto_PlayerHistorySeasonRankInfo",
+              "id": 2
+            },
+            "history_stat": {
+              "type": "F_proto_CSPlayerRankingSeasonStatsRes",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_CSPlayerRankingSeasonStatsRes": {
+          "fields": {
+            "account_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "season_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "games_played": {
+              "type": "uint32",
+              "id": 3
+            },
+            "max_rank": {
+              "type": "uint32",
+              "id": 4
+            },
+            "max_ranking_points": {
+              "type": "uint32",
+              "id": 5
+            },
+            "wins": {
+              "type": "uint32",
+              "id": 6
+            },
+            "top_10_percent_times": {
+              "type": "uint32",
+              "id": 7
+            },
+            "top_50_percent_times": {
+              "type": "uint32",
+              "id": 8
+            },
+            "survival_time": {
+              "type": "uint32",
+              "id": 9
+            },
+            "moving_distance": {
+              "type": "uint32",
+              "id": 10
+            },
+            "kills": {
+              "type": "uint32",
+              "id": 11
+            },
+            "damage": {
+              "type": "uint32",
+              "id": 12
+            },
+            "one_game_most_kills": {
+              "type": "uint32",
+              "id": 13
+            },
+            "one_game_most_damage": {
+              "type": "uint32",
+              "id": 14
+            },
+            "head_shot_kills": {
+              "type": "uint32",
+              "id": 15
+            },
+            "revivals": {
+              "type": "uint32",
+              "id": 16
+            },
+            "road_kills": {
+              "type": "uint32",
+              "id": 17
+            },
+            "mvp_count": {
+              "type": "uint32",
+              "id": 18
+            },
+            "streak_wins": {
+              "type": "uint32",
+              "id": 19
+            },
+            "throwing_kills": {
+              "type": "uint32",
+              "id": 20
+            },
+            "deaths": {
+              "type": "uint32",
+              "id": 21
+            }
+          }
+        },
+        "F_proto_CSPlayerRankingSeasonStatsHistoryReq": {
+          "fields": {
+            "season_from": {
+              "type": "uint32",
+              "id": 1
+            },
+            "season_to": {
+              "type": "uint32",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_CSGetAccountWeaponExpInfoRes": {
+          "fields": {
+            "weapon_exp_info_list": {
+              "type": "F_proto_WeaponExpInfo",
+              "id": 1,
+              "rule": "repeated"
+            },
+            "weapon_award_info_list": {
+              "type": "F_proto_WeaponAwardInfo",
+              "id": 2,
+              "rule": "repeated"
+            },
+            "pinned_weapons": {
+              "type": "uint32",
+              "id": 3,
+              "rule": "repeated"
+            },
+            "weapon_exp_rank_list": {
+              "type": "F_proto_WeaponExpRank",
+              "id": 4,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_WeaponExpRank": {
+          "fields": {
+            "weapon_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "rank_percent": {
+              "type": "uint32",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_WeaponAwardInfo": {
+          "fields": {
+            "weapon_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "awarded_level_list": {
+              "type": "uint32",
+              "id": 2,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_WeaponExpInfo": {
+          "fields": {
+            "weapon_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "exp": {
+              "type": "uint32",
+              "id": 2
+            },
+            "kill": {
+              "type": "uint32",
+              "id": 3
+            },
+            "damage": {
+              "type": "uint32",
+              "id": 4
+            },
+            "headshot": {
+              "type": "uint32",
+              "id": 5
+            },
+            "cure": {
+              "type": "uint32",
+              "id": 6
+            },
+            "use_time": {
+              "type": "uint32",
+              "id": 7
+            },
+            "quad_kill": {
+              "type": "uint32",
+              "id": 8
+            }
+          }
+        },
+        "F_proto_CSGetLevelRewardsRes": {
+          "fields": {
+            "level_rewards": {
+              "type": "F_proto_LevelRewardsDesc",
+              "id": 1,
+              "rule": "repeated"
+            },
+            "fresh_level_rewards": {
+              "type": "F_proto_LevelRewardsDesc",
+              "id": 2,
+              "rule": "repeated"
+            },
+            "fresh_gacha_start_timestamp": {
+              "type": "uint64",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_LevelRewardsDesc": {
+          "fields": {
+            "target_level": {
+              "type": "uint32",
+              "id": 1
+            },
+            "awards": {
+              "type": "F_proto_AwardDesc",
+              "id": 2,
+              "rule": "repeated"
+            },
+            "award_show": {
+              "type": "string",
+              "id": 3
+            },
+            "award_icon": {
+              "type": "string",
+              "id": 4
+            },
+            "award_icon_big": {
+              "type": "string",
+              "id": 5
+            },
+            "exchange_awards": {
+              "type": "F_proto_ExchangedAward",
+              "id": 6,
+              "rule": "repeated"
+            },
+            "display_fresh_awards": {
+              "type": "F_proto_AwardDesc",
+              "id": 7
+            }
+          }
+        },
+        "F_proto_AwardDesc": {
+          "fields": {
+            "award_type": {
+              "type": "int32",
+              "id": 1
+            },
+            "award_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "award_num": {
+              "type": "uint32",
+              "id": 3
+            },
+            "award_max_num": {
+              "type": "uint32",
+              "id": 4
+            },
+            "award_expire_time": {
+              "type": "uint32",
+              "id": 5
+            }
+          }
+        },
+        "F_proto_ExchangedAward": {
+          "fields": {
+            "origin_award_type": {
+              "type": "int32",
+              "id": 1
+            },
+            "origin_award_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "origin_award_num": {
+              "type": "uint32",
+              "id": 3
+            },
+            "dest_award_type": {
+              "type": "int32",
+              "id": 4
+            },
+            "dest_award_id": {
+              "type": "uint32",
+              "id": 5
+            },
+            "dest_award_num": {
+              "type": "uint32",
+              "id": 6
+            },
+            "origin_award_time": {
+              "type": "uint32",
+              "id": 7
+            },
+            "source_item_id": {
+              "type": "uint32",
+              "id": 8
+            }
+          }
+        },
+        "F_proto_CSGetLikedRecordRes": {
+          "fields": {
+            "liked_profile": {
+              "type": "F_proto_AccountIDSlice",
+              "id": 1
+            }
+          }
+        },
+        "F_proto_AccountIDSlice": {
+          "fields": {
+            "account_ids": {
+              "type": "uint64",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_CSLikeProfileReq": {
+          "fields": {
+            "target_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "target_region": {
+              "type": "string",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_CSGetWishListItemsRes": {
+          "fields": {
+            "items": {
+              "type": "F_proto_WishItemInfo",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_WishItemInfo": {
+          "fields": {
+            "item_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "release_time": {
+              "type": "uint64",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_CSGetWishListItemsReq": {
+          "fields": {
+            "account_id": {
+              "type": "uint64",
+              "id": 1
+            }
+          }
+        },
+        "F_proto_CSChangeWishListItemReq": {
+          "fields": {
+            "add_item_ids": {
+              "type": "uint32",
+              "id": 1,
+              "rule": "repeated"
+            },
+            "del_item_ids": {
+              "type": "uint32",
+              "id": 2,
+              "rule": "repeated"
+            },
+            "add_source": {
+              "type": "string",
+              "id": 3,
+              "rule": "repeated"
+            },
+            "del_source": {
+              "type": "string",
+              "id": 4,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_CSUpdateStarItemsReq": {
+          "fields": {
+            "star_items": {
+              "type": "F_proto_TabStarItemInfo",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_TabStarItemInfo": {
+          "fields": {
+            "tab_type": {
+              "type": "uint32",
+              "id": 1
+            },
+            "item_ids": {
+              "type": "uint32",
+              "id": 2,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_CSGetStarItemsRes": {
+          "fields": {
+            "star_items": {
+              "type": "F_proto_TabStarItemInfo",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_CSChooseQuickMsgsReq": {
+          "fields": {
+            "quick_msg_settings": {
+              "type": "F_proto_QuickMsgSettings",
+              "id": 1
+            },
+            "group_id": {
+              "type": "uint64",
+              "id": 2
+            },
+            "room_id": {
+              "type": "uint64",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_QuickMsgSettings": {
+          "fields": {
+            "voice": {
+              "type": "uint32",
+              "id": 1
+            },
+            "mode_settings": {
+              "type": "F_proto_QuickMsgModeSettings",
+              "id": 2,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_QuickMsgModeSettings": {
+          "fields": {
+            "mode": {
+              "type": "uint32",
+              "id": 1
+            },
+            "list": {
+              "type": "uint32",
+              "id": 2,
+              "rule": "repeated"
+            },
+            "roulette": {
+              "type": "uint32",
+              "id": 3,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_CSGetQuickMsgSettingsRes": {
+          "fields": {
+            "quick_msg_settings": {
+              "type": "F_proto_QuickMsgSettings",
+              "id": 1
+            }
+          }
+        },
+        "F_proto_CSSetPregameShowChoicesReq": {
+          "fields": {
+            "pregame_show_choices": {
+              "type": "uint32",
+              "id": 1,
+              "rule": "repeated"
+            },
+            "br_pregame_show_choices": {
+              "type": "uint32",
+              "id": 2,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_CSChooseCollectionFinalShotsRes": {
+          "fields": {
+            "final_shots": {
+              "type": "uint32",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_CSChooseCollectionFinalShotsReq": {
+          "fields": {
+            "group_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "room_id": {
+              "type": "uint64",
+              "id": 2
+            },
+            "final_shots": {
+              "type": "F_proto_WeaponFinalShotItem",
+              "id": 3,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_WeaponFinalShotItem": {
+          "fields": {
+            "weapon_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "pre_final_shot_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "cur_final_shot_id": {
+              "type": "uint32",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_CSChooseTitleReq": {
+          "fields": {
+            "title": {
+              "type": "uint32",
+              "id": 1
+            },
+            "group_id": {
+              "type": "uint64",
+              "id": 2
+            },
+            "room_id": {
+              "type": "uint64",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_CSChooseCollectionLoadingCardsRes": {
+          "fields": {
+            "loading_card": {
+              "type": "uint32",
+              "id": 1
+            }
+          }
+        },
+        "F_proto_CSChooseCollectionLoadingCardsReq": {
+          "fields": {
+            "group_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "loading_card": {
+              "type": "F_proto_CollectionLoadingCardItem",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_CollectionLoadingCardItem": {
+          "fields": {
+            "pre_loading_card_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "cur_loading_card_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "random_card_ids": {
+              "type": "uint32",
+              "id": 3,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_Empty": {
+          "fields": {}
+        },
+        "F_proto_CSSetHideMyLobbyInPrefersReq": {
+          "fields": {
+            "hide_my_lobby": {
+              "type": "bool",
+              "id": 1
+            }
+          }
+        },
+        "F_proto_CSBatchGetProfileRes": {
+          "fields": {
+            "profiles": {
+              "type": "F_proto_AvatarProfileWithID",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_AvatarProfileWithID": {
+          "fields": {
+            "account_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "avatar_profile": {
+              "type": "F_proto_AvatarProfile",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_AvatarProfile": {
+          "fields": {
+            "avatar_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "skin_color": {
+              "type": "uint32",
+              "id": 3
+            },
+            "clothes": {
+              "type": "uint32",
+              "id": 4,
+              "rule": "repeated"
+            },
+            "equiped_skills": {
+              "type": "F_proto_AvatarSkillSlot",
+              "id": 5,
+              "rule": "repeated"
+            },
+            "is_selected": {
+              "type": "bool",
+              "id": 6
+            },
+            "pve_primary_weapon": {
+              "type": "uint32",
+              "id": 7
+            },
+            "is_selected_awaken": {
+              "type": "bool",
+              "id": 8
+            },
+            "end_time": {
+              "type": "uint32",
+              "id": 9
+            },
+            "unlock_type": {
+              "type": "int32",
+              "id": 10
+            },
+            "unlock_time": {
+              "type": "uint32",
+              "id": 11
+            },
+            "is_marked_star": {
+              "type": "bool",
+              "id": 12
+            },
+            "clothes_tailor_effects": {
+              "type": "uint32",
+              "id": 13,
+              "rule": "repeated"
+            },
+            "item_tag_info": {
+              "type": "F_proto_ItemTagInfo",
+              "id": 14,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_ItemTagInfo": {
+          "fields": {
+            "item_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "series_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "num_id": {
+              "type": "uint32",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_AvatarSkillSlot": {
+          "fields": {
+            "slot_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "skill_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "equip_source": {
+              "type": "int32",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_CSBatchGetProfileReq": {
+          "fields": {
+            "account_ids": {
+              "type": "uint64",
+              "id": 1,
+              "rule": "repeated"
+            },
+            "need_item_tag_info": {
+              "type": "bool",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_CSGetTokenSourceSettingsRes": {
+          "fields": {
+            "item_consume_summary_descs": {
+              "type": "F_proto_ItemConsumeSummaryDesc",
+              "id": 1,
+              "rule": "repeated"
+            },
+            "consume_gopos_summary_descs": {
+              "type": "F_proto_ConsumeGoposSummaryDesc",
+              "id": 2,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_ConsumeGoposSummaryDesc": {
+          "fields": {
+            "channel": {
+              "type": "uint32",
+              "id": 1
+            },
+            "priority": {
+              "type": "uint32",
+              "id": 2
+            },
+            "name": {
+              "type": "string",
+              "id": 3
+            },
+            "gopos_format": {
+              "type": "uint32",
+              "id": 4
+            },
+            "subgopos_format": {
+              "type": "string",
+              "id": 5
+            },
+            "channel_key": {
+              "type": "string",
+              "id": 6
+            },
+            "channel_icon": {
+              "type": "string",
+              "id": 7
+            }
+          }
+        },
+        "F_proto_ItemConsumeSummaryDesc": {
+          "fields": {
+            "channel": {
+              "type": "uint32",
+              "id": 1
+            },
+            "item_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "start_time": {
+              "type": "string",
+              "id": 3
+            },
+            "end_time": {
+              "type": "string",
+              "id": 4
+            },
+            "back_fields": {
+              "type": "string",
+              "id": 5
+            },
+            "back_fields2": {
+              "type": "string",
+              "id": 6
+            },
+            "start_timestamp": {
+              "type": "int64",
+              "id": 7
+            },
+            "end_timestamp": {
+              "type": "int64",
+              "id": 8
+            }
+          }
+        },
+        "F_proto_CSSetHideOccupationInfoReq": {
+          "fields": {
+            "hide_occupation_info": {
+              "type": "bool",
+              "id": 1
+            }
+          }
+        },
+        "F_proto_CSSetHidePersonalInfoPrefersReq": {
+          "fields": {
+            "hide_personal_info": {
+              "type": "bool",
+              "id": 1
+            }
+          }
+        },
+        "F_proto_CSTailorUnlockDescRes": {
+          "fields": {
+            "tailors": {
+              "type": "F_proto_TailorSettingDesc",
+              "id": 1,
+              "rule": "repeated"
+            },
+            "tailor_unlocks": {
+              "type": "F_proto_TailorUnlockDesc",
+              "id": 2,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_TailorSettingDesc": {
+          "fields": {
+            "tailor_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "token_item_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "token_box_item_id": {
+              "type": "uint32",
+              "id": 3
+            },
+            "token_box_bg_url": {
+              "type": "string",
+              "id": 4
+            },
+            "banner_url": {
+              "type": "string",
+              "id": 5
+            },
+            "bg_url": {
+              "type": "string",
+              "id": 6
+            },
+            "title": {
+              "type": "string",
+              "id": 7
+            },
+            "series_icon": {
+              "type": "string",
+              "id": 8
+            },
+            "entrance_anim": {
+              "type": "string",
+              "id": 9
+            },
+            "legend_cloth_id": {
+              "type": "uint32",
+              "id": 10
+            },
+            "start_time": {
+              "type": "int64",
+              "id": 11
+            },
+            "end_time": {
+              "type": "int64",
+              "id": 12
+            },
+            "sort_id": {
+              "type": "uint32",
+              "id": 13
+            },
+            "universal_token_item_id": {
+              "type": "uint32",
+              "id": 14
+            }
+          }
+        },
+        "F_proto_TailorUnlockDesc": {
+          "fields": {
+            "tailor_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "unlock_index": {
+              "type": "uint32",
+              "id": 2
+            },
+            "cdt_type": {
+              "type": "uint32",
+              "id": 3
+            },
+            "cdt_amount": {
+              "type": "uint32",
+              "id": 4
+            },
+            "cdt_ids": {
+              "type": "uint32",
+              "id": 5,
+              "rule": "repeated"
+            },
+            "unlock_type": {
+              "type": "uint32",
+              "id": 6
+            },
+            "unlock_item": {
+              "type": "uint32",
+              "id": 7
+            },
+            "cdt_key": {
+              "type": "string",
+              "id": 8
+            },
+            "bundle_id": {
+              "type": "uint32",
+              "id": 9
+            },
+            "unlock_start_time": {
+              "type": "int64",
+              "id": 10
+            },
+            "unlock_end_time": {
+              "type": "int64",
+              "id": 11
+            }
+          }
+        },
+        "F_proto_CSGetNewbieGuideDescReq": {
+          "fields": {
+            "preset_type": {
+              "type": "int32",
+              "id": 1
+            }
+          }
+        },
+        "F_proto_CSGetNewbieGuideDescRes": {
+          "fields": {
+            "thumb_up_desc": {
+              "type": "F_proto_ThumbUpTutorialDesc",
+              "id": 2,
+              "rule": "repeated"
+            },
+            "newbie_preset_desc": {
+              "type": "F_proto_NewbiePresetDesc",
+              "id": 3,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_ThumbUpTutorialDesc": {
+          "fields": {
+            "rank": {
+              "type": "string",
+              "id": 1
+            },
+            "thumb_up_num": {
+              "type": "string",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_NewbiePresetDesc": {
+          "fields": {
+            "newbie_preset_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "type": {
+              "type": "uint32",
+              "id": 2
+            },
+            "avatar_id1": {
+              "type": "uint32",
+              "id": 3
+            },
+            "avatar_id2": {
+              "type": "uint32",
+              "id": 4
+            },
+            "avatar_id3": {
+              "type": "uint32",
+              "id": 5
+            },
+            "delivery_ids": {
+              "type": "uint32",
+              "id": 6,
+              "rule": "repeated"
+            },
+            "text1": {
+              "type": "string",
+              "id": 7
+            },
+            "text2": {
+              "type": "string",
+              "id": 8
+            },
+            "text3": {
+              "type": "string",
+              "id": 9
+            }
+          }
+        },
+        "F_proto_CSExternalInfoBundleReq": {
+          "fields": {
+            "account_ids": {
+              "type": "uint64",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_CSExternalInfoBundleRes": {
+          "fields": {
+            "external_infos": {
+              "type": "F_proto_AccountExternalInfo",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_AccountExternalInfo": {
+          "fields": {
+            "account_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "icon_info": {
+              "type": "F_proto_ExternalIconInfo",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_ExternalIconInfo": {
+          "fields": {
+            "external_icon": {
+              "type": "string",
+              "id": 1
+            },
+            "status": {
+              "type": "int32",
+              "id": 2
+            },
+            "show_type": {
+              "type": "int32",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_CSExternalIconStatusReq": {
+          "fields": {
+            "status": {
+              "type": "int32",
+              "id": 1
+            }
+          }
+        },
+        "F_proto_CSGetLoginHistoryReq": {
+          "fields": {
+            "memory": {
+              "type": "uint32",
+              "id": 1
+            },
+            "device_model": {
+              "type": "string",
+              "id": 2
+            },
+            "cpu_hardware": {
+              "type": "string",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_CSGetLoginHistoryRes": {
+          "fields": {
+            "login_history": {
+              "type": "F_proto_DeviceInfo",
+              "id": 1,
+              "rule": "repeated"
+            },
+            "has_unknown_device": {
+              "type": "bool",
+              "id": 2
+            },
+            "is_different_device": {
+              "type": "bool",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_DeviceInfo": {
+          "fields": {
+            "login_at": {
+              "type": "int64",
+              "id": 1
+            },
+            "memory": {
+              "type": "uint32",
+              "id": 2
+            },
+            "device_model": {
+              "type": "string",
+              "id": 3
+            },
+            "cpu_hardware": {
+              "type": "string",
+              "id": 4
+            },
+            "state": {
+              "type": "int32",
+              "id": 5
+            }
+          }
+        },
+        "F_proto_CSClanInfoBundleRes": {
+          "fields": {
+            "infos": {
+              "type": "F_proto_ClanInfo",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_ClanInfo": {
+          "fields": {
+            "clan_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "clan_name": {
+              "type": "string",
+              "id": 2
+            },
+            "create_at": {
+              "type": "uint64",
+              "id": 3
+            },
+            "captain_id": {
+              "type": "uint64",
+              "id": 4
+            },
+            "clan_level": {
+              "type": "uint32",
+              "id": 5
+            },
+            "capacity": {
+              "type": "uint32",
+              "id": 6
+            },
+            "member_num": {
+              "type": "uint32",
+              "id": 7
+            },
+            "entry_level": {
+              "type": "uint32",
+              "id": 8
+            },
+            "entry_type": {
+              "type": "uint32",
+              "id": 9
+            },
+            "clan_logo": {
+              "type": "string",
+              "id": 10
+            },
+            "announcement": {
+              "type": "string",
+              "id": 11
+            },
+            "slogan": {
+              "type": "string",
+              "id": 12
+            },
+            "region": {
+              "type": "string",
+              "id": 13
+            },
+            "misc": {
+              "type": "string",
+              "id": 14
+            },
+            "vice_captains": {
+              "type": "string",
+              "id": 15
+            },
+            "honor_point": {
+              "type": "uint32",
+              "id": 16
+            },
+            "race_point": {
+              "type": "uint32",
+              "id": 17
+            },
+            "last_gain_rp_at": {
+              "type": "uint64",
+              "id": 18
+            },
+            "claim_rp_award_at": {
+              "type": "uint64",
+              "id": 19
+            },
+            "area_id": {
+              "type": "uint32",
+              "id": 20
+            },
+            "play_style": {
+              "type": "uint32",
+              "id": 21
+            },
+            "entry_rank": {
+              "type": "uint32",
+              "id": 22
+            },
+            "deputy_captain": {
+              "type": "uint64",
+              "id": 23
+            },
+            "clan_arms": {
+              "type": "uint32",
+              "id": 32
+            },
+            "clan_badge_id": {
+              "type": "uint32",
+              "id": 33
+            },
+            "unlocked_clan_badge_infos": {
+              "type": "F_proto_UnlockedClanBadgeInfo",
+              "id": 34,
+              "rule": "repeated"
+            },
+            "entry_cs_rank": {
+              "type": "uint32",
+              "id": 35
+            },
+            "total_activeness": {
+              "type": "uint32",
+              "id": 36
+            },
+            "weekly_activeness": {
+              "type": "uint32",
+              "id": 37
+            },
+            "pre_clan_level": {
+              "type": "uint32",
+              "id": 38
+            },
+            "week_id": {
+              "type": "uint32",
+              "id": 39
+            },
+            "last_buy_promo_time": {
+              "type": "int64",
+              "id": 40
+            },
+            "frame_id": {
+              "type": "uint32",
+              "id": 41
+            },
+            "custom_badge": {
+              "type": "string",
+              "id": 42
+            },
+            "use_custom_badge": {
+              "type": "bool",
+              "id": 43
+            },
+            "last_modify_announce_at": {
+              "type": "int64",
+              "id": 44
+            },
+            "serial_inactive_num": {
+              "type": "uint32",
+              "id": 45
+            },
+            "is_certification": {
+              "type": "bool",
+              "id": 46
+            },
+            "best_title": {
+              "type": "F_proto_GuildWarTitleInfo",
+              "id": 47
+            },
+            "history_badge_id": {
+              "type": "uint32",
+              "id": 48
+            },
+            "guild_weekly_info": {
+              "type": "F_proto_GuildWeeklyInfo",
+              "id": 49
+            },
+            "privilege_expire_at": {
+              "type": "int64",
+              "id": 50
+            },
+            "privilege_claimed": {
+              "type": "bool",
+              "id": 51
+            },
+            "equipped_title": {
+              "type": "F_proto_GuildWarTitleInfo",
+              "id": 52
+            },
+            "guild_war_banned": {
+              "type": "bool",
+              "id": 53
+            },
+            "guild_tournament_banned": {
+              "type": "bool",
+              "id": 54
+            },
+            "guild_war_hacker_punishment": {
+              "type": "F_proto_GuildWarHackerPunishmentInfo",
+              "id": 55
+            }
+          }
+        },
+        "F_proto_GuildWarHackerPunishmentInfo": {
+          "fields": {
+            "hacker_account_ids": {
+              "type": "uint64",
+              "id": 1,
+              "rule": "repeated"
+            },
+            "hacker_nicknames": {
+              "type": "string",
+              "id": 2,
+              "rule": "repeated"
+            },
+            "rule_hacker_cnt": {
+              "type": "uint32",
+              "id": 3
+            },
+            "guild_war_score_reduce_rate": {
+              "type": "uint32",
+              "id": 4
+            },
+            "guild_war_banned": {
+              "type": "bool",
+              "id": 5
+            },
+            "punish_until": {
+              "type": "int64",
+              "id": 6
+            },
+            "tournament_banned": {
+              "type": "bool",
+              "id": 7
+            }
+          }
+        },
+        "F_proto_GuildWarTitleInfo": {
+          "fields": {
+            "region": {
+              "type": "string",
+              "id": 1
+            },
+            "clan_id": {
+              "type": "uint64",
+              "id": 2
+            },
+            "title_cfg_id": {
+              "type": "uint32",
+              "id": 3
+            },
+            "leaderboard_id": {
+              "type": "uint64",
+              "id": 4
+            },
+            "rank": {
+              "type": "uint32",
+              "id": 5
+            },
+            "expire_time": {
+              "type": "int64",
+              "id": 6
+            },
+            "reward_time": {
+              "type": "int64",
+              "id": 7
+            },
+            "is_equipped": {
+              "type": "bool",
+              "id": 8
+            }
+          }
+        },
+        "F_proto_GuildWeeklyInfo": {
+          "fields": {
+            "last_week_activeness": {
+              "type": "uint32",
+              "id": 1
+            },
+            "last_week_start_timestamp": {
+              "type": "int64",
+              "id": 2
+            },
+            "last_week_end_timestamp": {
+              "type": "int64",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_UnlockedClanBadgeInfo": {
+          "fields": {
+            "clan_badge_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "expire_time": {
+              "type": "uint64",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_CSBatchGetClanInfoByClanIDsReq": {
+          "fields": {
+            "clan_ids": {
+              "type": "uint64",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_CSBatchGetAccountInfoRes": {
+          "fields": {
+            "account_info_basic": {
+              "type": "F_proto_AccountInfoBasic",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_AccountInfoBasic": {
+          "fields": {
+            "account_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "account_type": {
+              "type": "uint32",
+              "id": 2
+            },
+            "nickname": {
+              "type": "string",
+              "id": 3
+            },
+            "external_id": {
+              "type": "string",
+              "id": 4
+            },
+            "region": {
+              "type": "string",
+              "id": 5
+            },
+            "level": {
+              "type": "uint32",
+              "id": 6
+            },
+            "exp": {
+              "type": "uint32",
+              "id": 7
+            },
+            "external_type": {
+              "type": "uint32",
+              "id": 8
+            },
+            "external_name": {
+              "type": "string",
+              "id": 9
+            },
+            "external_icon": {
+              "type": "string",
+              "id": 10
+            },
+            "banner_id": {
+              "type": "uint32",
+              "id": 11
+            },
+            "head_pic": {
+              "type": "uint32",
+              "id": 12
+            },
+            "clan_name": {
+              "type": "string",
+              "id": 13
+            },
+            "rank": {
+              "type": "uint32",
+              "id": 14
+            },
+            "ranking_points": {
+              "type": "uint32",
+              "id": 15
+            },
+            "role": {
+              "type": "uint32",
+              "id": 16
+            },
+            "has_elite_pass": {
+              "type": "bool",
+              "id": 17
+            },
+            "badge_cnt": {
+              "type": "uint32",
+              "id": 18
+            },
+            "badge_id": {
+              "type": "uint32",
+              "id": 19
+            },
+            "season_id": {
+              "type": "uint32",
+              "id": 20
+            },
+            "liked": {
+              "type": "uint32",
+              "id": 21
+            },
+            "is_deleted": {
+              "type": "bool",
+              "id": 22
+            },
+            "show_rank": {
+              "type": "bool",
+              "id": 23
+            },
+            "last_login_at": {
+              "type": "int64",
+              "id": 24
+            },
+            "external_uid": {
+              "type": "uint64",
+              "id": 25
+            },
+            "return_at": {
+              "type": "int64",
+              "id": 26
+            },
+            "championship_team_name": {
+              "type": "string",
+              "id": 27
+            },
+            "championship_team_member_num": {
+              "type": "uint32",
+              "id": 28
+            },
+            "championship_team_id": {
+              "type": "uint64",
+              "id": 29
+            },
+            "cs_rank": {
+              "type": "uint32",
+              "id": 30
+            },
+            "cs_ranking_points": {
+              "type": "uint32",
+              "id": 31
+            },
+            "weapon_skin_shows": {
+              "type": "uint32",
+              "id": 32,
+              "rule": "repeated"
+            },
+            "pin_id": {
+              "type": "uint32",
+              "id": 33
+            },
+            "is_cs_ranking_ban": {
+              "type": "bool",
+              "id": 34
+            },
+            "max_rank": {
+              "type": "uint32",
+              "id": 35
+            },
+            "cs_max_rank": {
+              "type": "uint32",
+              "id": 36
+            },
+            "max_ranking_points": {
+              "type": "uint32",
+              "id": 37
+            },
+            "game_bag_show": {
+              "type": "uint32",
+              "id": 38
+            },
+            "peak_rank_pos": {
+              "type": "uint32",
+              "id": 39
+            },
+            "cs_peak_rank_pos": {
+              "type": "uint32",
+              "id": 40
+            },
+            "account_prefers": {
+              "type": "F_proto_AccountPrefers",
+              "id": 41
+            },
+            "periodic_ranking_points": {
+              "type": "uint32",
+              "id": 42
+            },
+            "periodic_rank": {
+              "type": "uint32",
+              "id": 43
+            },
+            "create_at": {
+              "type": "int64",
+              "id": 44
+            },
+            "veteran_leave_days_tag": {
+              "type": "int32",
+              "id": 45
+            },
+            "selected_item_slots": {
+              "type": "uint32",
+              "id": 46,
+              "rule": "repeated"
+            },
+            "pre_veteran_type": {
+              "type": "int32",
+              "id": 47
+            },
+            "title": {
+              "type": "uint32",
+              "id": 48
+            },
+            "external_icon_info": {
+              "type": "F_proto_ExternalIconInfo",
+              "id": 49
+            },
+            "release_version": {
+              "type": "string",
+              "id": 50
+            },
+            "veteran_expire_time": {
+              "type": "uint64",
+              "id": 51
+            },
+            "show_br_rank": {
+              "type": "bool",
+              "id": 52
+            },
+            "show_cs_rank": {
+              "type": "bool",
+              "id": 53
+            },
+            "clan_id": {
+              "type": "uint64",
+              "id": 54
+            },
+            "clan_badge_id": {
+              "type": "uint32",
+              "id": 55
+            },
+            "custom_clan_badge": {
+              "type": "string",
+              "id": 56
+            },
+            "use_custom_clan_badge": {
+              "type": "bool",
+              "id": 57
+            },
+            "clan_frame_id": {
+              "type": "uint32",
+              "id": 58
+            },
+            "membership_state": {
+              "type": "bool",
+              "id": 60
+            },
+            "select_occupations": {
+              "type": "F_proto_OccupationSeasonInfo",
+              "id": 61,
+              "rule": "repeated"
+            },
+            "social_high_lights_with_basic_info": {
+              "type": "F_proto_SocialHighLightsWithSocialBasicInfo",
+              "id": 63
+            },
+            "ab_test_choices": {
+              "type": "F_proto_AbTestChoice",
+              "id": 64,
+              "rule": "repeated"
+            },
+            "item_tag_info": {
+              "type": "F_proto_ItemTagInfo",
+              "id": 65,
+              "rule": "repeated"
+            },
+            "rank_sort": {
+              "type": "uint32",
+              "id": 66
+            },
+            "cs_rank_sort": {
+              "type": "uint32",
+              "id": 67
+            },
+            "hippo_rank": {
+              "type": "uint32",
+              "id": 68
+            },
+            "hippo_ranking_points": {
+              "type": "uint32",
+              "id": 69
+            },
+            "hippo_max_rank": {
+              "type": "uint32",
+              "id": 70
+            },
+            "show_hippo_rank": {
+              "type": "bool",
+              "id": 71
+            },
+            "hippo_total_profit": {
+              "type": "uint32",
+              "id": 72
+            },
+            "hippo_total_worth": {
+              "type": "uint32",
+              "id": 73
+            },
+            "mode_stats_infos": {
+              "type": "F_proto_ModeStatsInfo",
+              "id": 74,
+              "rule": "repeated"
+            },
+            "badge_info": {
+              "type": "F_proto_BadgeInfo",
+              "id": 75
+            },
+            "prime_privilege_detail": {
+              "type": "F_proto_PrimePrivilegeDetail",
+              "id": 76
+            },
+            "cs_peak_points": {
+              "type": "uint32",
+              "id": 77
+            },
+            "display_cs_peak_point": {
+              "type": "bool",
+              "id": 78
+            },
+            "cs_peak_tournament_rank_pos": {
+              "type": "uint32",
+              "id": 79
+            },
+            "avatar_frame": {
+              "type": "uint32",
+              "id": 80
+            }
+          }
+        },
+        "F_proto_PrimePrivilegeDetail": {
+          "fields": {
+            "account_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "prime_level": {
+              "type": "uint32",
+              "id": 2
+            },
+            "privilege_id_list": {
+              "type": "int32",
+              "id": 3,
+              "rule": "repeated"
+            },
+            "monthly_points": {
+              "type": "int32",
+              "id": 4
+            },
+            "annually_points": {
+              "type": "int32",
+              "id": 5
+            },
+            "sum_points": {
+              "type": "int32",
+              "id": 6
+            },
+            "sharee_remain_times": {
+              "type": "uint32",
+              "id": 7
+            }
+          }
+        },
+        "F_proto_BadgeInfo": {
+          "fields": {
+            "badge_type": {
+              "type": "int32",
+              "id": 1
+            },
+            "sub_type": {
+              "type": "uint32",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_ModeStatsInfo": {
+          "fields": {
+            "game_mode": {
+              "type": "uint32",
+              "id": 1
+            },
+            "score": {
+              "type": "uint32",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_AbTestChoice": {
+          "fields": {
+            "type": {
+              "type": "uint32",
+              "id": 1
+            },
+            "val": {
+              "type": "uint32",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_SocialHighLightsWithSocialBasicInfo": {
+          "fields": {
+            "social_high_lights": {
+              "type": "F_proto_SocialHighLight",
+              "id": 1,
+              "rule": "repeated"
+            },
+            "social_basic_info": {
+              "type": "F_proto_SocialBasicInfo",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_SocialBasicInfo": {
+          "fields": {
+            "account_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "gender": {
+              "type": "int32",
+              "id": 2
+            },
+            "language": {
+              "type": "int32",
+              "id": 3
+            },
+            "time_online": {
+              "type": "int32",
+              "id": 4
+            },
+            "time_active": {
+              "type": "int32",
+              "id": 5
+            },
+            "battle_tag": {
+              "type": "int32",
+              "id": 6,
+              "rule": "repeated"
+            },
+            "social_tag": {
+              "type": "int32",
+              "id": 7,
+              "rule": "repeated"
+            },
+            "mode_prefer": {
+              "type": "int32",
+              "id": 8
+            },
+            "signature": {
+              "type": "string",
+              "id": 9
+            },
+            "rank_show": {
+              "type": "int32",
+              "id": 10
+            },
+            "battle_tag_count": {
+              "type": "uint32",
+              "id": 11,
+              "rule": "repeated"
+            },
+            "signature_ban_expire_time": {
+              "type": "int64",
+              "id": 13
+            },
+            "leaderboard_titles": {
+              "type": "F_proto_LeaderboardTitleInfo",
+              "id": 14
+            }
+          }
+        },
+        "F_proto_LeaderboardTitleInfo": {
+          "fields": {
+            "weapon_power_title_info": {
+              "type": "F_proto_WeaponPowerTitleInfo",
+              "id": 1,
+              "rule": "repeated"
+            },
+            "guild_war_title_info": {
+              "type": "F_proto_GuildWarTitleInfo",
+              "id": 2,
+              "rule": "repeated"
+            },
+            "ranking_title_info": {
+              "type": "F_proto_RankingTitleInfo",
+              "id": 3,
+              "rule": "repeated"
+            },
+            "title_first_receive": {
+              "type": "bool",
+              "id": 4
+            },
+            "cs_peak_title_info": {
+              "type": "F_proto_CSPeakTitleInfo",
+              "id": 5,
+              "rule": "repeated"
+            },
+            "peak_title_first_receive": {
+              "type": "bool",
+              "id": 6
+            }
+          }
+        },
+        "F_proto_CSPeakTitleInfo": {
+          "fields": {
+            "region": {
+              "type": "string",
+              "id": 1
+            },
+            "title_cfg_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "leaderboard_id": {
+              "type": "uint64",
+              "id": 3
+            },
+            "rank": {
+              "type": "uint32",
+              "id": 4
+            },
+            "expire_time": {
+              "type": "int64",
+              "id": 5
+            },
+            "reward_time": {
+              "type": "int64",
+              "id": 6
+            }
+          }
+        },
+        "F_proto_RankingTitleInfo": {
+          "fields": {
+            "region": {
+              "type": "string",
+              "id": 1
+            },
+            "title_cfg_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "leaderboard_id": {
+              "type": "uint64",
+              "id": 3
+            },
+            "rank": {
+              "type": "uint32",
+              "id": 4
+            },
+            "expire_time": {
+              "type": "int64",
+              "id": 5
+            },
+            "reward_time": {
+              "type": "int64",
+              "id": 6
+            }
+          }
+        },
+        "F_proto_WeaponPowerTitleInfo": {
+          "fields": {
+            "region": {
+              "type": "string",
+              "id": 1
+            },
+            "title_cfg_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "leaderboard_id": {
+              "type": "uint64",
+              "id": 3
+            },
+            "weapon_id": {
+              "type": "uint32",
+              "id": 4
+            },
+            "rank": {
+              "type": "uint32",
+              "id": 5
+            },
+            "expire_time": {
+              "type": "int64",
+              "id": 6
+            },
+            "reward_time": {
+              "type": "int64",
+              "id": 7
+            }
+          }
+        },
+        "F_proto_SocialHighLight": {
+          "fields": {
+            "high_light": {
+              "type": "int32",
+              "id": 1
+            },
+            "expire_at": {
+              "type": "int64",
+              "id": 2
+            },
+            "value": {
+              "type": "uint32",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_OccupationSeasonInfo": {
+          "fields": {
+            "season_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "game_mode": {
+              "type": "uint32",
+              "id": 2
+            },
+            "info": {
+              "type": "F_proto_OccupationInfo",
+              "id": 3
+            },
+            "match_mode": {
+              "type": "uint32",
+              "id": 4
+            },
+            "extend_val": {
+              "type": "uint32",
+              "id": 5
+            }
+          }
+        },
+        "F_proto_OccupationInfo": {
+          "fields": {
+            "occupation_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "scores": {
+              "type": "uint64",
+              "id": 2
+            },
+            "proficients": {
+              "type": "uint64",
+              "id": 3
+            },
+            "proficient_lv": {
+              "type": "uint32",
+              "id": 4
+            },
+            "is_select": {
+              "type": "bool",
+              "id": 5
+            }
+          }
+        },
+        "F_proto_AccountPrefers": {
+          "fields": {
+            "hide_my_lobby": {
+              "type": "bool",
+              "id": 3
+            },
+            "pregame_show_choices": {
+              "type": "uint32",
+              "id": 4,
+              "rule": "repeated"
+            },
+            "br_pregame_show_choices": {
+              "type": "uint32",
+              "id": 5,
+              "rule": "repeated"
+            },
+            "hide_personal_info": {
+              "type": "bool",
+              "id": 6
+            },
+            "disable_friend_spectate": {
+              "type": "bool",
+              "id": 7
+            },
+            "hide_occupation": {
+              "type": "bool",
+              "id": 8
+            }
+          }
+        },
+        "F_proto_CSBatchGetAccountInfoReq": {
+          "fields": {
+            "account_ids": {
+              "type": "uint64",
+              "id": 1,
+              "rule": "repeated"
+            },
+            "call_sign_src": {
+              "type": "int32",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_CSGetCreditScoreInfoRes": {
+          "fields": {
+            "account_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "credit_score": {
+              "type": "uint32",
+              "id": 2
+            },
+            "is_init": {
+              "type": "bool",
+              "id": 3
+            },
+            "reward_state": {
+              "type": "int32",
+              "id": 4
+            },
+            "periodic_summary_like_cnt": {
+              "type": "uint32",
+              "id": 5
+            },
+            "periodic_summary_illegal_cnt": {
+              "type": "uint32",
+              "id": 6
+            },
+            "weekly_match_cnt": {
+              "type": "uint32",
+              "id": 8
+            },
+            "periodic_summary_start_time": {
+              "type": "int64",
+              "id": 9
+            },
+            "periodic_summary_end_time": {
+              "type": "int64",
+              "id": 10
+            },
+            "periodic_summary_level": {
+              "type": "int32",
+              "id": 11
+            },
+            "credit_punish_other_info": {
+              "type": "F_proto_CreditPunishOtherInfo",
+              "id": 12,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_CreditPunishOtherInfo": {
+          "fields": {
+            "punish_type": {
+              "type": "uint32",
+              "id": 1
+            },
+            "sub_type": {
+              "type": "uint64",
+              "id": 2
+            },
+            "punish_until": {
+              "type": "int64",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_CSAddStarFriendReq": {
+          "fields": {
+            "addee": {
+              "type": "uint64",
+              "id": 1
+            }
+          }
+        },
+        "F_proto_CSRemoveStarFriendReq": {
+          "fields": {
+            "removee": {
+              "type": "uint64",
+              "id": 1
+            }
+          }
+        },
+        "F_proto_CSSetFriendAliasReq": {
+          "fields": {
+            "friend_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "alias": {
+              "type": "string",
+              "id": 2
+            }
+          }
+        },
+        "F_proto_CSRemoveFriendAliasReq": {
+          "fields": {
+            "friend_id": {
+              "type": "uint64",
+              "id": 1
+            }
+          }
+        },
+        "F_proto_CSBlockPlayerReq": {
+          "fields": {
+            "blocked_id": {
+              "type": "uint64",
+              "id": 1
+            }
+          }
+        },
+        "F_proto_CSDeleteBlockPlayerReq": {
+          "fields": {
+            "blocked_id": {
+              "type": "uint64",
+              "id": 1
+            }
+          }
+        },
+        "F_proto_CSGetBlockedPlayerRes": {
+          "fields": {
+            "blocked_list": {
+              "type": "uint64",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        }
+      }
+    }
+  }
+}

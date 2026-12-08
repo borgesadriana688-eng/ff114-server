@@ -1,0 +1,59 @@
+syntax = "proto3";
+package wingbp;
+// OB50 tags recovered from ProtoMember constructors in the supplied ARM client.
+// Separate namespace avoids changing legacy Elite Pass handlers until deployment.
+message Award { int32 award_type=1; uint32 award_id=2; uint32 award_num=3; uint32 award_max_num=4; uint32 award_expire_time=5; }
+message EventSetting {
+  uint32 ep_event_id=1; string start_time=2; string end_time=3; string ep_event_name=4;
+  uint32 ep_badge=5; uint32 gold_limit_improved=6; uint32 fp_challenge=7;
+  int64 start_timestamp=8; int64 end_timestamp=9; uint32 completion_per_round=10;
+  uint32 completion_per_day=11; string lobby_icon=12; string hdep_lobby_vfx=13;
+  uint32 interval2=15; uint32 interact_exp=16; uint32 interact_receive=17; uint32 interact_give=18;
+  string bp_icon=19; string bp_cdn1=20; string bp_cdn2=21; uint32 max_shared_player_num=22;
+  uint32 task_refresh_num=23; string fp_popover_lv=24; string fp_popover_day=25;
+}
+message EventExpression { uint32 ep_event_id=1; uint32 token_id1=2; uint32 go_pos1=3; string sub_go_pos1=4; uint32 token_id2=5; uint32 go_pos2=6; string sub_go_pos2=7; }
+message Goods { uint32 ep_event_id=1; uint32 level=2; Award fp_award=3; uint32 show_fp_award=4; Award bp_award1=5; uint32 show_bp_award1=6; Award bp_award2=7; uint32 show_bp_award2=8; string show_cdn=9; }
+message CycleGoods { uint32 ep_event_id=1; uint32 cycle_level=2; Award award=3; }
+message Price {
+  uint32 ep_event_id=1; uint32 cost_value=2; uint32 discount_value=3; uint32 bundle_value=4;
+  uint32 bundle_discount_value=5; uint32 bundle_exp=6; uint32 exp_value=7; uint32 exp_discount_value=8;
+  uint32 exp_bundle_id=9; Award bundle_award1=10; int64 exp_discount_start_time=11;
+  int64 exp_discount_end_time=12; string premium_show_award_levels=13; uint32 extra_exp=15;
+  uint32 veteran_task_bonus=16; uint32 exp_id=19; uint32 discount_level=22; uint32 repurchase_value=23;
+  uint32 bundle_repurchase_value=24;
+}
+message Subscribe { uint32 ep_event_id=1; bool is_subscribe_open=2; int64 start_time=3; int64 end_time=4; }
+message AllDescs {
+  EventSetting event_setting=1; EventExpression event_expression=2; repeated Goods goods=3;
+  CycleGoods cycle_goods=4; Price price=5; Subscribe subscribe=7;
+  // Missions/subscriptions/sharing are not enabled by this private catalog.
+}
+message RewardStatus { uint32 unlock_id=1; int32 status=2; uint32 is_ep=3; }
+message DailyStatus { uint32 node_id=1; uint32 status=2; }
+message DailyProcess { uint32 challenge_num=1; repeated DailyStatus daily_process_status=2; }
+message Info {
+  bool owned_pass=1; repeated RewardStatus rewards=2; uint32 ep_event_id=4;
+  int64 start_time=5; int64 end_time=6; uint32 ep_badge=7; uint32 gold_limit_improved=8;
+  uint32 fp_challenge_item=9; bool owned_fp_challenge=10; uint32 purchase_badge_count_today=11;
+  uint32 week=12; int64 daily_reset_time=13; uint32 purchase_ep_count=22; uint32 ep_max_reward_claimed_badge=23;
+  DailyProcess daily_process=26; uint32 customized_discount=28; int32 unlock_status=29;
+  uint32 exp=31; uint32 cycle_reward_claimed_times=32; uint32 current_pass_status=33;
+  uint32 refresh_challenge_cnt=34; bool is_repurchase_discount=35;
+}
+message PurchaseReq { bool is_bundle=1; bool is_customized_discount=2; bool is_repurchase_discount=3; }
+message Unlock { uint32 id=1; uint32 is_ep=2; }
+message ClaimReq { repeated Unlock unlock_reward=1; string nickname=2; bool claim_max_reward=3; }
+message LevelReq { uint32 count=1; }
+message Item { uint32 id=1; uint32 cnt=2; uint32 expire_time=3; int32 left_use_times=4; uint32 history_owned_cnt=5; uint32 left_expire_time=6; int32 item_status=7; int32 item_type=8; int32 item_sub_type=9; uint32 permanent_value=14; }
+message Exchange { uint64 trans_id=1; repeated Item add_item_list=2; repeated Item del_item_list=3; int32 coins_delta=4; int32 gems_delta=5; }
+message ClaimRes { Exchange exchange_awards=1; repeated Award awards=2; }
+message BriefReq { repeated uint64 account_ids=1; bool need_share_exp_info=2; }
+message Brief { uint64 account_id=1; uint32 current_pass_status=2; uint32 exp=3; bool can_share_exp=4; }
+message BriefRes { repeated Brief account_bp_infos=1; }
+message Empty {}
+message BasicInfo { bool owned_pass=1; uint32 ep_event_id=2; int64 start_time=3; int64 end_time=4; uint32 ep_badge=5; uint32 gold_limit_improved=6; bool owned_fp_challenge=7; uint32 badge_cnt=8; }
+message SubscriptionStatus { bool is_got=1; }
+message ShareInfo { uint64 account_id=1; uint32 receive_times=2; bool can_send=3; bool can_claim=4; }
+message ShareHistory { uint64 account_id=1; uint64 sender_account_id=2; uint32 count=3; }
+message ShareList { repeated ShareInfo exp_share_list=1; uint32 gained_exp=2; repeated uint64 today_share_account=3; uint32 today_claim_cnt=4; repeated ShareHistory exp_received_history=5; }

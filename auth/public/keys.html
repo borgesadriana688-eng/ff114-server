@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaves</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #050508;
+            min-height: 100vh;
+            color: #eee;
+            overflow-x: hidden;
+        }
+
+        .bg-glow {
+            position: fixed; top: -200px; left: 50%; transform: translateX(-50%);
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(255,23,68,0.06) 0%, transparent 70%);
+            pointer-events: none; z-index: 0;
+        }
+
+        .top-bar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(5,5,8,0.92);
+            border-bottom: 1px solid rgba(255,23,68,0.15);
+            padding: 14px 28px;
+            display: flex; align-items: center; justify-content: space-between;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+        }
+        .top-bar-logo { display: flex; align-items: center; gap: 14px; }
+        .top-bar-logo svg { filter: drop-shadow(0 0 8px rgba(255,23,68,0.4)); }
+        .top-bar-logo .name {
+            color: #ff1744; font-size: 18px; font-weight: 700;
+            letter-spacing: 4px; text-transform: uppercase;
+        }
+        .top-bar-right { display: flex; align-items: center; gap: 12px; }
+
+        .lang-switcher {
+            display: flex; gap: 4px;
+            background: rgba(255,23,68,0.06);
+            border: 1px solid rgba(255,23,68,0.12);
+            border-radius: 8px; padding: 3px;
+        }
+        .lang-btn {
+            background: transparent; border: none;
+            color: #555; padding: 4px 10px; border-radius: 6px;
+            font-size: 11px; font-weight: 700; cursor: pointer;
+            font-family: 'Rajdhani'; text-transform: uppercase;
+            letter-spacing: 1px; transition: all 0.2s;
+        }
+        .lang-btn:hover { color: #999; }
+        .lang-btn.active {
+            background: rgba(255,23,68,0.2);
+            color: #ff5252;
+        }
+
+        .btn-back {
+            background: rgba(255,23,68,0.06); border: 1px solid rgba(255,23,68,0.15);
+            color: #ff1744; padding: 7px 18px; border-radius: 8px; font-size: 12px;
+            cursor: pointer; font-family: 'Rajdhani'; text-transform: uppercase;
+            font-weight: 600; letter-spacing: 1px; transition: all 0.3s;
+        }
+        .btn-back:hover { background: rgba(255,23,68,0.15); border-color: rgba(255,23,68,0.3); }
+
+        .main { padding: 90px 24px 60px; max-width: 960px; margin: 0 auto; position: relative; z-index: 1; }
+
+        .page-title {
+            font-size: 28px; font-weight: 700; color: #fff;
+            letter-spacing: 2px; margin-bottom: 6px;
+        }
+        .page-subtitle {
+            font-size: 13px; color: #555; margin-bottom: 32px;
+            letter-spacing: 1px;
+        }
+
+        .stats-row {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+            margin-bottom: 28px;
+        }
+        .stat-card {
+            background: linear-gradient(160deg, rgba(20,20,25,0.9), rgba(12,12,15,0.9));
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 14px; padding: 20px 16px; text-align: center;
+            transition: all 0.3s; position: relative; overflow: hidden;
+        }
+        .stat-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-2px); border-color: rgba(255,23,68,0.15); }
+        .stat-card:hover::before { opacity: 1; }
+        .stat-card.total::before { background: linear-gradient(90deg, transparent, #ff5252, transparent); }
+        .stat-card.active::before { background: linear-gradient(90deg, transparent, #69f0ae, transparent); }
+        .stat-card.used::before { background: linear-gradient(90deg, transparent, #ffb74d, transparent); }
+        .stat-card.revoked::before { background: linear-gradient(90deg, transparent, #ff6b6b, transparent); }
+        .stat-card .stat-num {
+            font-size: 32px; font-weight: 700; line-height: 1;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .stat-card .stat-label {
+            font-size: 10px; color: #555; text-transform: uppercase;
+            letter-spacing: 2px; margin-top: 6px;
+        }
+        .stat-card.total .stat-num { color: #ff5252; }
+        .stat-card.active .stat-num { color: #69f0ae; }
+        .stat-card.used .stat-num { color: #ffb74d; }
+        .stat-card.revoked .stat-num { color: #ff6b6b; }
+
+        .section {
+            background: linear-gradient(160deg, rgba(18,18,22,0.9), rgba(10,10,13,0.9));
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+        .section:hover { border-color: rgba(255,23,68,0.08); }
+        .section-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 22px;
+        }
+        .section-title {
+            color: #ff5252; font-size: 14px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 3px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .section-title::before {
+            content: ''; width: 3px; height: 18px;
+            background: linear-gradient(180deg, #ff1744, #6b1fd4);
+            border-radius: 2px;
+        }
+
+        .create-area {
+            display: flex; gap: 12px; align-items: stretch;
+        }
+        .create-area input {
+            flex: 1; padding: 14px 18px;
+            background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px; color: #eee; font-size: 14px;
+            font-family: 'Rajdhani'; transition: all 0.3s;
+        }
+        .create-area input:focus { outline: none; border-color: rgba(255,23,68,0.4); background: rgba(0,0,0,0.6); }
+        .create-area input::placeholder { color: #333; }
+
+        .btn {
+            padding: 14px 28px; border: none; border-radius: 10px;
+            font-size: 12px; font-weight: 700; font-family: 'Rajdhani';
+            cursor: pointer; text-transform: uppercase; letter-spacing: 1.5px;
+            transition: all 0.3s; white-space: nowrap;
+        }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn-primary {
+            background: linear-gradient(135deg, #ff1744, #c62828);
+            color: #fff; position: relative; overflow: hidden;
+        }
+        .btn-primary::after {
+            content: ''; position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.05) 50%, transparent 60%);
+            transition: transform 0.4s;
+            transform: translateX(-100%);
+        }
+        .btn-primary:hover:not(:disabled)::after { transform: translateX(100%); }
+        .btn-primary:hover:not(:disabled) {
+            box-shadow: 0 0 30px rgba(255,23,68,0.3);
+            transform: translateY(-1px);
+        }
+        .btn-secondary {
+            background: rgba(255,23,68,0.06);
+            color: #ff1744;
+            border: 1px solid rgba(255,23,68,0.12);
+            padding: 8px 18px; font-size: 11px;
+        }
+        .btn-secondary:hover {
+            background: rgba(255,23,68,0.12);
+            border-color: rgba(255,23,68,0.25);
+        }
+        .btn-danger {
+            background: rgba(255,107,107,0.06);
+            color: #ff6b6b;
+            border: 1px solid rgba(255,107,107,0.12);
+            padding: 6px 14px; font-size: 11px;
+        }
+        .btn-danger:hover {
+            background: rgba(255,107,107,0.15);
+            border-color: rgba(255,107,107,0.3);
+        }
+        .btn-delete {
+            background: rgba(255,107,107,0.06);
+            color: #ff6b6b;
+            border: 1px solid rgba(255,107,107,0.12);
+            padding: 6px 14px; font-size: 11px;
+        }
+        .btn-delete:hover {
+            background: rgba(255,107,107,0.2);
+            border-color: rgba(255,107,107,0.4);
+        }
+
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 200;
+            justify-content: center; align-items: center;
+            backdrop-filter: blur(8px);
+        }
+        .modal-overlay.show { display: flex; }
+        .modal {
+            background: linear-gradient(160deg, #16161a, #0e0e12);
+            border: 1px solid rgba(255,107,107,0.15);
+            border-radius: 16px; padding: 32px; max-width: 440px;
+            width: 90%; animation: modalIn 0.3s ease;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal h3 {
+            color: #ff6b6b; font-size: 16px; margin-bottom: 10px;
+            text-transform: uppercase; letter-spacing: 2px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .modal h3::before {
+            content: ''; width: 3px; height: 16px;
+            background: #ff6b6b; border-radius: 2px;
+        }
+        .modal p {
+            color: #666; font-size: 13px; margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .modal .key-preview {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px; color: #ff5252;
+            background: rgba(0,0,0,0.5); padding: 12px 14px;
+            border-radius: 8px; margin-bottom: 24px;
+            word-break: break-all; border: 1px solid rgba(255,23,68,0.1);
+        }
+        .modal-actions {
+            display: flex; gap: 10px; justify-content: flex-end;
+        }
+        .modal-actions .btn { padding: 10px 22px; font-size: 11px; }
+        .btn-cancel {
+            background: rgba(255,255,255,0.04);
+            color: #666; border: 1px solid rgba(255,255,255,0.08);
+        }
+        .btn-cancel:hover { background: rgba(255,255,255,0.08); color: #999; }
+        .btn-confirm-delete {
+            background: rgba(255,107,107,0.12);
+            color: #ff6b6b; border: 1px solid rgba(255,107,107,0.25);
+        }
+        .btn-confirm-delete:hover {
+            background: rgba(255,107,107,0.25);
+        }
+
+        .new-key-box {
+            margin-top: 18px; display: none;
+            background: rgba(255,23,68,0.04);
+            border: 1px solid rgba(255,23,68,0.15);
+            border-radius: 12px; padding: 18px;
+            animation: slideDown 0.3s ease;
+        }
+        .new-key-box.show { display: block; }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .new-key-box .label {
+            font-size: 10px; color: #666;
+            text-transform: uppercase; letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .new-key-box .key-row {
+            display: flex; align-items: center; gap: 12px;
+        }
+        .new-key-box .key-value {
+            flex: 1; font-family: 'JetBrains Mono', monospace;
+            font-size: 16px; font-weight: 500; color: #ff5252;
+            letter-spacing: 1.5px; user-select: all;
+            background: rgba(0,0,0,0.4);
+            padding: 12px 16px; border-radius: 8px;
+            border: 1px solid rgba(255,23,68,0.1);
+            transition: all 0.2s;
+        }
+        .new-key-box .key-value:hover { color: #d080ff; border-color: rgba(255,23,68,0.25); }
+        .btn-copy {
+            background: rgba(255,23,68,0.1);
+            border: 1px solid rgba(255,23,68,0.2);
+            color: #ff5252; padding: 12px 18px;
+            border-radius: 8px; cursor: pointer;
+            font-family: 'Rajdhani'; font-size: 11px;
+            font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; transition: all 0.2s;
+        }
+        .btn-copy:hover { background: rgba(255,23,68,0.2); border-color: rgba(255,23,68,0.35); }
+        .copy-hint {
+            font-size: 10px; color: #333; margin-top: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-bar {
+            display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 7px 18px; border-radius: 20px;
+            font-size: 11px; font-weight: 600; cursor: pointer;
+            font-family: 'Rajdhani'; text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255,255,255,0.06); background: transparent;
+            color: #444; transition: all 0.2s;
+        }
+        .filter-btn:hover { border-color: rgba(255,255,255,0.12); color: #888; }
+        .filter-btn.active {
+            background: rgba(255,23,68,0.1);
+            border-color: rgba(255,23,68,0.3);
+            color: #ff5252;
+        }
+        .filter-count {
+            display: inline-block; background: rgba(255,23,68,0.15);
+            padding: 1px 8px; border-radius: 10px; font-size: 10px;
+            margin-left: 4px; font-family: 'JetBrains Mono', monospace;
+        }
+
+        .keys-list { display: flex; flex-direction: column; gap: 6px; }
+
+        .key-item {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 12px; padding: 16px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.3s;
+        }
+        .key-item:hover {
+            border-color: rgba(255,23,68,0.12);
+            background: rgba(255,23,68,0.02);
+        }
+        .key-item .key-left { flex: 1; min-width: 0; }
+        .key-item .key-hash {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px; font-weight: 500; color: #ff1744;
+            letter-spacing: 0.8px; cursor: pointer;
+            transition: color 0.2s;
+        }
+        .key-item .key-hash:hover { color: #d080ff; }
+        .key-item .key-meta {
+            display: flex; gap: 18px; margin-top: 6px;
+            font-size: 11px; color: #444;
+        }
+        .key-item .key-meta span { display: flex; align-items: center; gap: 4px; }
+        .key-item .key-right {
+            display: flex; align-items: center; gap: 8px;
+            flex-shrink: 0;
+        }
+        .status {
+            padding: 4px 14px; border-radius: 20px;
+            font-size: 10px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .status.active {
+            background: rgba(105,240,174,0.08);
+            color: #69f0ae; border: 1px solid rgba(105,240,174,0.15);
+        }
+        .status.used {
+            background: rgba(255,183,77,0.08);
+            color: #ffb74d; border: 1px solid rgba(255,183,77,0.15);
+        }
+        .status.revoked {
+            background: rgba(255,107,107,0.08);
+            color: #ff6b6b; border: 1px solid rgba(255,107,107,0.15);
+        }
+
+        .account-item {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 12px; padding: 16px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.3s;
+        }
+        .account-item:hover {
+            border-color: rgba(255,23,68,0.12);
+            background: rgba(255,23,68,0.02);
+        }
+        .account-item .acc-left { flex: 1; min-width: 0; }
+        .account-item .acc-username {
+            font-size: 14px; font-weight: 600; color: #ddd;
+            letter-spacing: 0.5px;
+        }
+        .account-item .acc-meta {
+            display: flex; gap: 18px; margin-top: 5px;
+            font-size: 11px; color: #444; flex-wrap: wrap;
+        }
+        .account-item .acc-right {
+            display: flex; align-items: center; gap: 10px;
+            flex-shrink: 0;
+        }
+        .plan-badge-sm {
+            padding: 3px 12px; border-radius: 12px;
+            font-size: 9px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .plan-free { background: rgba(255,23,68,0.08); color: #ff5252; border: 1px solid rgba(255,23,68,0.15); }
+        .plan-vip { background: rgba(255,215,0,0.08); color: #ffd700; border: 1px solid rgba(255,215,0,0.15); }
+        .plan-vip_pro { background: rgba(0,191,255,0.08); color: #00bfff; border: 1px solid rgba(0,191,255,0.15); }
+        .logged-badge {
+            padding: 3px 12px; border-radius: 12px;
+            font-size: 9px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .logged-yes { background: rgba(105,240,174,0.08); color: #69f0ae; border: 1px solid rgba(105,240,174,0.15); }
+        .logged-no { background: rgba(255,183,77,0.08); color: #ffb74d; border: 1px solid rgba(255,183,77,0.15); }
+
+        .accounts-list { display: flex; flex-direction: column; gap: 6px; }
+
+        .account-search {
+            padding: 10px 16px; background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.06); border-radius: 10px;
+            color: #eee; font-size: 13px; font-family: 'Rajdhani';
+            transition: all 0.3s; width: 260px;
+        }
+        .account-search:focus { outline: none; border-color: rgba(255,23,68,0.3); background: rgba(0,0,0,0.6); }
+        .account-search::placeholder { color: #333; }
+
+        .empty-state {
+            text-align: center; padding: 48px 20px; color: #333;
+        }
+        .empty-state svg { margin-bottom: 14px; opacity: 0.2; }
+        .empty-state p { font-size: 13px; letter-spacing: 1px; }
+
+        .toast {
+            position: fixed; bottom: 28px; right: 28px;
+            background: linear-gradient(135deg, #ff1744, #6b1fd4);
+            color: #fff; padding: 14px 28px;
+            border-radius: 10px; font-size: 13px; font-weight: 600;
+            letter-spacing: 0.5px;
+            opacity: 0; transform: translateY(12px);
+            transition: all 0.3s; z-index: 999;
+            box-shadow: 0 8px 30px rgba(255,23,68,0.3);
+            pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,23,68,0.15); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,23,68,0.3); }
+
+        @media (max-width: 640px) {
+            .top-bar { padding: 12px 16px; }
+            .top-bar-logo .name { font-size: 14px; letter-spacing: 2px; }
+            .main { padding: 80px 14px 40px; }
+            .page-title { font-size: 22px; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .stat-card { padding: 14px 10px; }
+            .stat-card .stat-num { font-size: 24px; }
+            .create-area { flex-direction: column; }
+            .section { padding: 18px; }
+            .key-item { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .key-item .key-right { width: 100%; justify-content: flex-end; }
+            .key-item .key-hash { font-size: 11px; word-break: break-all; }
+            .account-item { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .account-item .acc-right { width: 100%; justify-content: flex-end; }
+            .section-header { flex-direction: column; gap: 12px; align-items: flex-start; }
+            .account-search { width: 100%; }
+            .top-bar-right { gap: 8px; }
+            .btn-back { padding: 6px 12px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <div class="top-bar">
+        <div class="top-bar-logo">
+            <svg width="30" height="30" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="36" height="36" rx="8" fill="#121216" stroke="#ff1744" stroke-width="1" stroke-opacity="0.3"/>
+                <text x="20" y="27" font-family="Arial" font-size="20" font-weight="bold" fill="#ff1744" text-anchor="middle">K</text>
+            </svg>
+            <span class="name">Chaves</span>
+        </div>
+        <div class="top-bar-right">
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="es" onclick="setLang('es')">ES</button>
+                <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+                <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+            </div>
+            <button class="btn-back" onclick="goBack()" data-i18n="keys_main_panel">Panel Principal</button>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="page-title" data-i18n="keys_title">ETERNAL KEYS</div>
+        <div class="page-subtitle" data-i18n="keys_subtitle">Panel de administracion de claves</div>
+
+        <div class="stats-row">
+            <div class="stat-card total">
+                <div class="stat-num" id="statTotal">0</div>
+                <div class="stat-label" data-i18n="keys_total">Total</div>
+            </div>
+            <div class="stat-card active">
+                <div class="stat-num" id="statActive">0</div>
+                <div class="stat-label" data-i18n="keys_active">Activas</div>
+            </div>
+            <div class="stat-card used">
+                <div class="stat-num" id="statUsed">0</div>
+                <div class="stat-label" data-i18n="keys_used">Usadas</div>
+            </div>
+            <div class="stat-card revoked">
+                <div class="stat-num" id="statRevoked">0</div>
+                <div class="stat-label" data-i18n="keys_revoked">Revocadas</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title" data-i18n="keys_create">Crear Nueva Key</div>
+            </div>
+            <div class="create-area">
+                <input type="number" id="keyCount" placeholder="Cantidad (default: 1)" min="1" max="50" data-i18n-ph="keys_quantity">
+                <button class="btn btn-primary" id="btnCreate" onclick="createKey()" data-i18n="keys_generate">Generar Key</button>
+            </div>
+            <div class="new-key-box" id="newKeyDisplay">
+                <div class="label" data-i18n="keys_generated">Key generada exitosamente</div>
+                <div class="key-row">
+                    <div class="key-value" id="newKeyValue"></div>
+                    <button class="btn-copy" onclick="copyNewKey()" data-i18n="keys_copy">Copiar</button>
+                </div>
+                <div class="copy-hint" data-i18n="keys_copy_hint">Click en la key o en el boton para copiar</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title" data-i18n="keys_list">Keys Existentes</div>
+                <button class="btn btn-secondary" onclick="loadKeys()" data-i18n="keys_refresh">Actualizar</button>
+            </div>
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterKeys('all', this)" data-i18n="keys_all">Todas <span class="filter-count" id="filterAll">0</span></button>
+                <button class="filter-btn" onclick="filterKeys('active', this)" data-i18n="keys_filter_active">Activas <span class="filter-count" id="filterActive">0</span></button>
+                <button class="filter-btn" onclick="filterKeys('used', this)" data-i18n="keys_filter_used">Usadas <span class="filter-count" id="filterUsed">0</span></button>
+                <button class="filter-btn" onclick="filterKeys('revoked', this)" data-i18n="keys_filter_revoked">Revocadas <span class="filter-count" id="filterRevoked">0</span></button>
+            </div>
+            <div class="keys-list" id="keysList">
+                <div class="empty-state">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="8" y="16" width="32" height="20" rx="4" stroke="#ff1744" stroke-width="1.5" fill="none"/>
+                        <circle cx="18" cy="26" r="3" stroke="#ff1744" stroke-width="1.5" fill="none"/>
+                        <path d="M21 26H32" stroke="#ff1744" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <p data-i18n="keys_loading">Cargando keys...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title" data-i18n="keys_accounts">Cuentas Creadas</div>
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <input type="text" class="account-search" id="accountSearch" placeholder="Buscar usuario..." oninput="filterAccounts()" data-i18n-ph="keys_search">
+                    <button class="btn btn-secondary" onclick="loadAccounts()" data-i18n="keys_refresh">Actualizar</button>
+                </div>
+            </div>
+            <div style="display:flex; gap:16px; margin-bottom:18px; flex-wrap:wrap;">
+                <div class="stat-card total" style="flex:1; min-width:100px;">
+                    <div class="stat-num" id="accTotal" style="font-size:22px;">0</div>
+                    <div class="stat-label" data-i18n="keys_acc_total">Total</div>
+                </div>
+                <div class="stat-card active" style="flex:1; min-width:100px;">
+                    <div class="stat-num" id="accLogged" style="font-size:22px;">0</div>
+                    <div class="stat-label" data-i18n="keys_acc_logged">Con Login</div>
+                </div>
+                <div class="stat-card used" style="flex:1; min-width:100px;">
+                    <div class="stat-num" id="accNoLogin" style="font-size:22px;">0</div>
+                    <div class="stat-label" data-i18n="keys_acc_no_login">Sin Login</div>
+                </div>
+            </div>
+            <div class="accounts-list" id="accountsList">
+                <div class="empty-state">
+                    <p data-i18n="keys_loading_accs">Cargando cuentas...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal">
+            <h3 data-i18n="keys_delete_title">Eliminar Key</h3>
+            <p data-i18n="keys_delete_desc">Esta accion es permanente. La key sera eliminada del sistema y no podra ser recuperada.</p>
+            <div class="key-preview" id="deleteKeyPreview"></div>
+            <div class="modal-actions">
+                <button class="btn btn-cancel" onclick="closeDeleteModal()" data-i18n="keys_delete_cancel">Cancelar</button>
+                <button class="btn btn-confirm-delete" onclick="deleteKeyConfirm()" data-i18n="keys_delete_confirm">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script>
+        const API = '';
+        let allKeys = [];
+        let allAccounts = [];
+        let currentFilter = 'all';
+        let deleteKeyTarget = '';
+
+        function setLang(lang) {
+            localStorage.setItem('eternal_lang', lang);
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+            applyTranslations();
+        }
+
+        function applyTranslations() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const translated = t(key);
+                if (!translated || translated === key) return;
+                if (el.children.length > 0) {
+                    for (const child of el.childNodes) {
+                        if (child.nodeType === Node.TEXT_NODE && child.textContent.trim()) {
+                            child.textContent = translated + ' ';
+                            break;
+                        }
+                    }
+                } else {
+                    el.textContent = translated;
+                }
+            });
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.getAttribute('data-i18n-ph');
+                const translated = t(key);
+                if (translated && translated !== key) el.placeholder = translated;
+            });
+        }
+
+        function goBack() {
+            window.location.href = 'http://' + location.hostname + ':5006';
+        }
+
+        async function loadKeys() {
+            try {
+                const r = await fetch(`${API}/api/keys/list`);
+                const data = await r.json();
+                const keys = data.keys || {};
+                allKeys = Object.entries(keys).map(([key, info]) => ({
+                    key,
+                    active: info.active,
+                    uses: info.uses || 0,
+                    created: info.created || '?'
+                }));
+                updateStats();
+                renderKeys();
+            } catch (e) {
+                document.getElementById('keysList').innerHTML =
+                    '<div class="empty-state"><p>' + t('keys_error') + '</p></div>';
+            }
+        }
+
+        function updateStats() {
+            const total = allKeys.length;
+            const active = allKeys.filter(k => k.active && k.uses === 0).length;
+            const used = allKeys.filter(k => k.uses > 0).length;
+            const revoked = allKeys.filter(k => !k.active).length;
+
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statActive').textContent = active;
+            document.getElementById('statUsed').textContent = used;
+            document.getElementById('statRevoked').textContent = revoked;
+            document.getElementById('filterAll').textContent = total;
+            document.getElementById('filterActive').textContent = active;
+            document.getElementById('filterUsed').textContent = used;
+            document.getElementById('filterRevoked').textContent = revoked;
+        }
+
+        function filterKeys(filter, el) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            if (el) el.classList.add('active');
+            renderKeys();
+        }
+
+        function renderKeys() {
+            const list = document.getElementById('keysList');
+            let filtered = allKeys;
+
+            if (currentFilter === 'active') filtered = allKeys.filter(k => k.active && k.uses === 0);
+            else if (currentFilter === 'used') filtered = allKeys.filter(k => k.uses > 0);
+            else if (currentFilter === 'revoked') filtered = allKeys.filter(k => !k.active);
+
+            if (filtered.length === 0) {
+                list.innerHTML = '<div class="empty-state"><p>' + t('keys_empty') + '</p></div>';
+                return;
+            }
+
+            list.innerHTML = filtered.map(k => {
+                const statusClass = k.active ? (k.uses > 0 ? 'used' : 'active') : 'revoked';
+                const statusText = k.active ? (k.uses > 0 ? 'Usada (' + k.uses + ')' : t('keys_acc_active')) : t('keys_revoked');
+                let actions = '';
+                if (k.active && k.uses === 0) {
+                    actions = '<button class="btn btn-danger" onclick="revokeKey(\'' + k.key + '\')">' + t('keys_revoke') + '</button>';
+                }
+                actions += '<button class="btn btn-delete" onclick="confirmDelete(\'' + k.key + '\')">' + t('keys_delete') + '</button>';
+                return '<div class="key-item">' +
+                    '<div class="key-left">' +
+                        '<div class="key-hash" onclick="copyText(\'' + k.key + '\')" title="Click para copiar">' + k.key + '</div>' +
+                        '<div class="key-meta">' +
+                            '<span>' + t('keys_created') + ' ' + k.created + '</span>' +
+                            '<span>' + t('keys_uses') + ' ' + k.uses + '</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="key-right">' +
+                        '<span class="status ' + statusClass + '">' + statusText + '</span>' +
+                        actions +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        async function createKey() {
+            const btn = document.getElementById('btnCreate');
+            const count = parseInt(document.getElementById('keyCount').value) || 1;
+            if (count < 1 || count > 50) {
+                showToast('Cantidad invalida (1-50)');
+                return;
+            }
+
+            btn.disabled = true;
+            const origText = btn.textContent;
+
+            try {
+                let lastKey = '';
+                for (let i = 0; i < count; i++) {
+                    const r = await fetch(`${API}/api/keys/create`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' }
+                    });
+                    const data = await r.json();
+                    if (data.success) lastKey = data.key;
+                }
+
+                if (lastKey) {
+                    document.getElementById('newKeyValue').textContent = lastKey;
+                    document.getElementById('newKeyDisplay').classList.add('show');
+                    showToast(count + ' key(s) creada(s)');
+                    await loadKeys();
+                    await loadAccounts();
+                }
+            } catch (e) {
+                showToast(t('keys_error'));
+            }
+
+            btn.disabled = false;
+            btn.textContent = origText;
+        }
+
+        function confirmDelete(key) {
+            deleteKeyTarget = key;
+            document.getElementById('deleteKeyPreview').textContent = key;
+            document.getElementById('deleteModal').classList.add('show');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('show');
+            deleteKeyTarget = '';
+        }
+
+        async function deleteKeyConfirm() {
+            if (!deleteKeyTarget) return;
+            try {
+                await fetch(`${API}/api/keys/delete`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ key: deleteKeyTarget })
+                });
+                showToast(t('keys_deleted'));
+                closeDeleteModal();
+                await loadKeys();
+            } catch (e) {
+                showToast(t('keys_error'));
+            }
+        }
+
+        async function revokeKey(key) {
+            try {
+                await fetch(`${API}/api/keys/revoke`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ key: key })
+                });
+                showToast(t('keys_revoked'));
+                await loadKeys();
+            } catch (e) {
+                showToast(t('keys_error'));
+            }
+        }
+
+        function copyNewKey() {
+            copyText(document.getElementById('newKeyValue').textContent);
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(t('keys_copied'));
+            }).catch(() => {
+                showToast(t('keys_error'));
+            });
+        }
+
+        async function loadAccounts() {
+            try {
+                const r = await fetch(`${API}/api/accounts/list`);
+                const data = await r.json();
+                allAccounts = data.accounts || [];
+                updateAccountStats();
+                renderAccounts();
+            } catch (e) {
+                document.getElementById('accountsList').innerHTML =
+                    '<div class="empty-state"><p>' + t('keys_error') + '</p></div>';
+            }
+        }
+
+        function updateAccountStats() {
+            const total = allAccounts.length;
+            const logged = allAccounts.filter(a => a.has_logged_in).length;
+            document.getElementById('accTotal').textContent = total;
+            document.getElementById('accLogged').textContent = logged;
+            document.getElementById('accNoLogin').textContent = total - logged;
+        }
+
+        function filterAccounts() {
+            renderAccounts();
+        }
+
+        function renderAccounts() {
+            const list = document.getElementById('accountsList');
+            const search = (document.getElementById('accountSearch').value || '').toLowerCase();
+            let filtered = allAccounts;
+            if (search) {
+                filtered = allAccounts.filter(a =>
+                    a.username.toLowerCase().includes(search) ||
+                    (a.nickname || '').toLowerCase().includes(search) ||
+                    String(a.uid).includes(search)
+                );
+            }
+
+            if (filtered.length === 0) {
+                list.innerHTML = '<div class="empty-state"><p>' + t('keys_acc_empty') + '</p></div>';
+                return;
+            }
+
+            list.innerHTML = filtered.map(a => {
+                const planClass = a.plan === 'vip_pro' ? 'plan-vip_pro' : (a.plan === 'vip' ? 'plan-vip' : 'plan-free');
+                const loggedClass = a.has_logged_in ? 'logged-yes' : 'logged-no';
+                const loggedText = a.has_logged_in ? t('keys_acc_active') : t('keys_acc_pending');
+                return '<div class="account-item">' +
+                    '<div class="acc-left">' +
+                        '<div class="acc-username">' + a.username + '</div>' +
+                        '<div class="acc-meta">' +
+                            '<span>' + t('keys_acc_uid') + ' ' + a.uid + '</span>' +
+                            '<span>' + t('keys_acc_created') + ' ' + (a.created || '-') + '</span>' +
+                            '<span>' + t('keys_acc_login') + ' ' + (a.last_login || 'Nunca') + '</span>' +
+                            '<span>' + t('keys_acc_time') + ' ' + (a.time_remaining || '-') + '</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="acc-right">' +
+                        '<span class="logged-badge ' + loggedClass + '">' + loggedText + '</span>' +
+                        '<span class="plan-badge-sm ' + planClass + '">' + a.plan.toUpperCase().replace('_', ' ') + '</span>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('eternal_lang') || 'es';
+            setLang(savedLang);
+            loadKeys();
+            loadAccounts();
+        });
+    </script>
+</body>
+</html>

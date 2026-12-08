@@ -1,0 +1,42 @@
+syntax = "proto3";
+package proto;
+// Native ProtoMember tags extracted from the supplied 1.114.1 client.
+message CollectionSuperEmoteItem {
+  uint32 pre_super_emote_id = 1;
+  uint32 cur_super_emote_id = 2;
+  repeated uint32 random_emote_ids = 3;
+}
+message CSChooseCollectionSuperEmoteReq {
+  uint64 group_id = 1;
+  uint64 room_id = 2;
+  CollectionSuperEmoteItem super_emote = 3;
+}
+message CSChooseCollectionSuperEmoteRes { uint32 super_emote = 1; }
+message RandomSkinInfo {
+  uint32 collection_type = 1;
+  uint32 unique_id = 2;
+  repeated uint32 skin_ids = 3;
+}
+message CSChooseCollectionActionsReq {
+  uint64 group_id = 1;
+  uint64 room_id = 2;
+  repeated uint32 collection_actions = 3;
+  repeated RandomSkinInfo random_actions = 4;
+}
+message CSChooseCollectionActionsRes { repeated uint32 collection_actions = 1; }
+message CSChooseCollectionSkillSkinsReq {
+  uint64 group_id = 1;
+  uint64 room_id = 2;
+  repeated uint32 collection_skill_skins = 3;
+  repeated RandomSkinInfo random_skill_skins = 4;
+}
+message CSChooseCollectionSkillSkinsRes { repeated uint32 collection_skill_skins = 1; }
+message CSChooseCollectionAvatarFrameReq {
+  bool is_prime_privilege = 1;
+  uint32 avatar_frame = 2;
+}
+message CSChooseCollectionAvatarFrameRes {
+  uint64 account_id = 1;
+  bool is_prime_privilege = 2;
+  uint32 avatar_frame = 3;
+}

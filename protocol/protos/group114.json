@@ -1,0 +1,60 @@
+{
+  "nested": {
+    "winggroup": {
+      "nested": {
+        "F_tcp_GroupAcceptJoinReq": {
+          "fields": {
+            "group_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "joiner_account_id": {
+              "type": "uint64",
+              "id": 2
+            },
+            "invitee_type": {
+              "type": "int32",
+              "id": 8
+            }
+          }
+        },
+        "F_tcp_GroupRefuseReq": {
+          "fields": {
+            "group_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "reason": {
+              "type": "uint32",
+              "id": 2
+            },
+            "inviter_id": {
+              "type": "uint64",
+              "id": 3
+            },
+            "refuser_nickname": {
+              "type": "string",
+              "id": 4
+            }
+          }
+        },
+        "F_tcp_GroupRefuseNtf": {
+          "fields": {
+            "refuser_account_id": {
+              "type": "uint64",
+              "id": 1
+            },
+            "refuser_nickname": {
+              "type": "string",
+              "id": 2
+            },
+            "reason": {
+              "type": "uint32",
+              "id": 3
+            }
+          }
+        }
+      }
+    }
+  }
+}

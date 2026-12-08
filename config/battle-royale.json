@@ -1,0 +1,33 @@
+{
+  "enabled": true,
+  "port": 9001,
+  "game_modes": [
+    1,
+    23
+  ],
+  "max_players": 48,
+  "min_players": 1,
+  "team_size": 1,
+  "wait_seconds": 30,
+  "plane_seconds": 60,
+  "zone_wait_seconds": 75,
+  "zone_shrink_seconds": 240,
+  "final_radius": 18,
+  "zone_damage": 10,
+  "static_loot": true,
+  "starter_loadout": false,
+  "test_bot": false,
+  "bot_count_114": 47,
+  "naruto_theme_114": true,
+  "loading_grace_seconds": 1,
+  "jump_min_seconds": 10,
+  "plane_route_start": "-386.6,444.4,-812.6",
+  "plane_route_end": "1409.7,444.4,983.7",
+  "airdrop_enabled": true,
+  "airdrop_min": 2,
+  "airdrop_max": 3,
+  "airdrop_first_seconds": 25,
+  "airdrop_interval_seconds": 90,
+  "airdrop_fall_seconds": 10,
+  "airdrop_height": 180
+}

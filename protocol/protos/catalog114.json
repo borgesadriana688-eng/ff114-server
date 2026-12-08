@@ -1,0 +1,218 @@
+{
+  "nested": {
+    "wingcatalog": {
+      "nested": {
+        "F_proto_CSGetBundleByIDsReq": {
+          "fields": {
+            "bundle_id_list": {
+              "type": "uint32",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_CSGetBundleRes": {
+          "fields": {
+            "bundle_show": {
+              "type": "F_proto_BundleShow",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_BundleShow": {
+          "fields": {
+            "id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "bundles": {
+              "type": "F_proto_BundleShowData",
+              "id": 2,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_BundleShowData": {
+          "fields": {
+            "award_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "is_preview": {
+              "type": "bool",
+              "id": 2
+            },
+            "preview_avatar": {
+              "type": "uint32",
+              "id": 3
+            },
+            "award_num": {
+              "type": "uint32",
+              "id": 4
+            },
+            "award_type": {
+              "type": "int32",
+              "id": 5
+            },
+            "image_url": {
+              "type": "string",
+              "id": 6
+            },
+            "return_type": {
+              "type": "int32",
+              "id": 7
+            },
+            "return_id": {
+              "type": "uint32",
+              "id": 8
+            },
+            "return_num": {
+              "type": "uint32",
+              "id": 9
+            },
+            "back_ground_url": {
+              "type": "string",
+              "id": 10
+            },
+            "default_male_role": {
+              "type": "uint32",
+              "id": 11
+            },
+            "default_female_role": {
+              "type": "uint32",
+              "id": 12
+            },
+            "award_time": {
+              "type": "uint32",
+              "id": 13
+            },
+            "no_forced_open": {
+              "type": "uint32",
+              "id": 14
+            }
+          }
+        },
+        "F_proto_CSGetWeaponSkinUpgradeReq": {
+          "fields": {
+            "weapon_skin": {
+              "type": "uint32",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_CSGetWeaponSkinUpgradeRes": {
+          "fields": {
+            "weapon_skin_upgrade_desc": {
+              "type": "F_proto_WeaponSkinUpgradeDesc",
+              "id": 1,
+              "rule": "repeated"
+            }
+          }
+        },
+        "F_proto_WeaponSkinUpgradeDesc": {
+          "fields": {
+            "weapon_skin_id": {
+              "type": "uint32",
+              "id": 1
+            },
+            "next_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "level": {
+              "type": "uint32",
+              "id": 3
+            },
+            "items": {
+              "type": "F_proto_WeaponSkinUpdateItemDesc",
+              "id": 4,
+              "rule": "repeated"
+            },
+            "reward_item": {
+              "type": "uint32",
+              "id": 5
+            },
+            "weapon_set": {
+              "type": "uint32",
+              "id": 6
+            }
+          }
+        },
+        "F_proto_WeaponSkinUpdateItemDesc": {
+          "fields": {
+            "item_type": {
+              "type": "int32",
+              "id": 1
+            },
+            "item_id": {
+              "type": "uint32",
+              "id": 2
+            },
+            "item_num": {
+              "type": "uint32",
+              "id": 3
+            }
+          }
+        },
+        "F_proto_CSReportNetworkMetricEventReq": {
+          "fields": {
+            "network_metric_event": {
+              "type": "int32",
+              "id": 1
+            },
+            "network_detail": {
+              "type": "string",
+              "id": 2
+            },
+            "match_mode": {
+              "type": "uint32",
+              "id": 3
+            },
+            "game_mode": {
+              "type": "uint32",
+              "id": 4
+            },
+            "group_mode": {
+              "type": "uint32",
+              "id": 5
+            },
+            "map_id": {
+              "type": "uint32",
+              "id": 6
+            }
+          }
+        },
+        "F_proto_CSReportEventPushInfo": {
+          "fields": {
+            "token": {
+              "type": "string",
+              "id": 1
+            },
+            "language": {
+              "type": "string",
+              "id": 2
+            },
+            "group_invite_push_switch": {
+              "type": "bool",
+              "id": 3
+            },
+            "device_id": {
+              "type": "string",
+              "id": 4
+            }
+          }
+        },
+        "F_proto_CSRevokeEventPushTokenReq": {
+          "fields": {
+            "device_id": {
+              "type": "string",
+              "id": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

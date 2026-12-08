@@ -1,0 +1,135 @@
+[
+  {
+    "value": 1,
+    "label": "Administrador (função antiga)",
+    "description": "Função GM antiga; não possui o novo selo de perfil.",
+    "badge": false,
+    "icon": ""
+  },
+  {
+    "value": 2,
+    "label": "Participante de torneio",
+    "description": "Identifica a função de competidor.",
+    "badge": false,
+    "icon": ""
+  },
+  {
+    "value": 4,
+    "label": "Transmissor de lives",
+    "description": "Função de streamer; o selo de criador é escolhido acima.",
+    "badge": false,
+    "icon": ""
+  },
+  {
+    "value": 8,
+    "label": "Reprodutor de partidas",
+    "description": "Função técnica de replay.",
+    "badge": false,
+    "icon": ""
+  },
+  {
+    "value": 16,
+    "label": "Dono de sala",
+    "description": "Função de criação de sala.",
+    "badge": false,
+    "icon": ""
+  },
+  {
+    "value": 32,
+    "label": "Parceiro de sala",
+    "description": "Função de parceria de sala.",
+    "badge": false,
+    "icon": ""
+  },
+  {
+    "value": 64,
+    "label": "Personalidade conhecida",
+    "description": "Selo de celebridade.",
+    "badge": true,
+    "icon": "FF_Icon_Celebrity"
+  },
+  {
+    "value": 128,
+    "label": "Empresa parceira",
+    "description": "Usa o mesmo selo de celebridade.",
+    "badge": true,
+    "icon": "FF_Icon_Celebrity"
+  },
+  {
+    "value": 256,
+    "label": "Celebridade em preparação",
+    "description": "Usa o mesmo selo de celebridade.",
+    "badge": true,
+    "icon": "FF_Icon_Celebrity"
+  },
+  {
+    "value": 512,
+    "label": "Criador de mapas (Craftland)",
+    "description": "Função de criador de mapas.",
+    "badge": false,
+    "icon": ""
+  },
+  {
+    "value": 1024,
+    "label": "Dono de sala mobile",
+    "description": "Função de sala mobile.",
+    "badge": false,
+    "icon": ""
+  },
+  {
+    "value": 2048,
+    "label": "Equipe do servidor — Core",
+    "description": "Selo GM; aparência igual à variante Comunidade.",
+    "badge": true,
+    "icon": "FF_UI_Badge_GM"
+  },
+  {
+    "value": 4096,
+    "label": "Equipe do servidor — Comunidade",
+    "description": "Selo GM; aparência igual à variante Core.",
+    "badge": true,
+    "icon": "FF_UI_Badge_GM"
+  },
+  {
+    "value": 8192,
+    "label": "Criador de conteúdo — Nível 1",
+    "description": "Variante KOL 1 do cliente.",
+    "badge": true,
+    "icon": "FF_UI_Badge_KOL1"
+  },
+  {
+    "value": 16384,
+    "label": "Criador de conteúdo — Nível 2",
+    "description": "Variante KOL 2 do cliente.",
+    "badge": true,
+    "icon": "FF_UI_Badge_KOL2"
+  },
+  {
+    "value": 32768,
+    "label": "Criador de conteúdo — Nível 3",
+    "description": "Variante KOL 3 do cliente.",
+    "badge": true,
+    "icon": "FF_UI_Badge_KOL3"
+  },
+  {
+    "value": 65536,
+    "label": "Jogador de eSports — Nível 1",
+    "description": "As três variantes de eSports usam o mesmo desenho.",
+    "badge": true,
+    "icon": "FF_UI_Badge_ESPORTS"
+  },
+  {
+    "value": 131072,
+    "label": "Jogador de eSports — Nível 2",
+    "description": "As três variantes de eSports usam o mesmo desenho.",
+    "badge": true,
+    "icon": "FF_UI_Badge_ESPORTS"
+  },
+  {
+    "value": 262144,
+    "label": "Jogador de eSports — Nível 3",
+    "description": "As três variantes de eSports usam o mesmo desenho.",
+    "badge": true,
+    "icon": "FF_UI_Badge_ESPORTS"
+  }
+]

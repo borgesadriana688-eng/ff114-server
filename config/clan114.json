@@ -1,0 +1,7 @@
+{
+  "ClanMaxPendingApplications": 40,
+  "RequestTimeout": 172800,
+  "MaxInviteNum": 30,
+  "MaxInviteNumMember": 10,
+  "MaxGuildMember": 55
+}

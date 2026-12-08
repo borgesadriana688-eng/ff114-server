@@ -1,0 +1,171 @@
+syntax = "proto3";
+package proto;
+import "proto.proto";
+// Extracted from 1.114.1 native ProtoMember constructors.
+message CSBatchEquipSkillReq {
+  uint32 avatar_id = 1;
+  repeated uint32 slot_ids = 2;
+  repeated uint32 skill_ids = 3;
+  repeated int32 equip_sources = 4;
+  uint64 group_id = 5;
+  uint64 room_id = 6;
+}
+
+message CSBatchEquipSkillRes {
+  repeated AvatarProfile profiles = 1;
+}
+
+message CSGetAvatarSkillOverwriteInfoRes {
+  repeated avatarSkillOverwriteInfo avatar_skill_overwrite_info = 1;
+}
+
+message CSGetPresetLoadoutDescRes {
+  repeated LoadoutRecommendTabDesc tab_desc_list = 1;
+  repeated LoadoutRecommendEntryDesc entry_desc_list = 2;
+  LoadoutBuildSettingDesc settings = 3;
+}
+
+message CSGetPresetLoadoutInfoRes {
+  repeated PresetLoadoutSchema preset_schema = 1;
+}
+
+message CSUpdatePresetLoadoutInfoReq {
+  repeated PresetLoadoutSchema preset_schema = 1;
+}
+
+message CSUpdatePresetLoadoutNameReq {
+  uint32 entry_id = 1;
+  string schema_name = 2;
+}
+
+message CSSelectPresetLoadoutReq {
+  CSSelectPresetLoadoutReq_SelectProfile select_profile = 1;
+  CSSelectPresetLoadoutReq_EquipSkill equip_skill = 2;
+  CSSelectPresetLoadoutReq_ChooseLoadout choose_loadout = 3;
+  CSSelectPresetLoadoutReq_SelectPet select_pet = 4;
+  CSSelectPresetLoadoutReq_SelectPetSkill select_pet_skill = 5;
+  CSSelectPresetLoadoutReq_UpdatePresetLoadout update_preset_loadout = 6;
+  CSSelectPresetLoadoutReq_ChooseLoadOutV2 choose_load_out_v2 = 7;
+  uint32 build_id = 11;
+  uint64 group_id = 12;
+  uint64 room_id = 13;
+}
+
+message CSSelectPresetLoadoutRes {
+  bool is_success = 1;
+  CSSelectPresetLoadoutRes_SelectProfile select_profile = 2;
+  CSSelectPresetLoadoutRes_EquipSkill equip_skill = 3;
+  CSSelectPresetLoadoutRes_ChooseLoadout choose_loadout = 4;
+  CSSelectPresetLoadoutRes_SelectPet select_pet = 5;
+  CSSelectPresetLoadoutRes_SelectPetSkill select_pet_skill = 6;
+  CSSelectPresetLoadoutRes_UpdatePresetLoadout update_preset_loadout = 7;
+  CSSelectPresetLoadoutRes_ChooseLoadOutV2 choose_load_out_v2 = 8;
+}
+
+message avatarSkillOverwriteInfo {
+  repeated string info = 1;
+}
+
+message LoadoutRecommendTabDesc {
+  uint32 tab_id = 1;
+  string tab_title = 2;
+  uint32 show_level = 3;
+  bool is_show = 4;
+  uint32 user_type = 5;
+  uint32 sort_id = 6;
+}
+
+message LoadoutRecommendEntryDesc {
+  uint32 entry_id = 1;
+  uint32 tab_id = 2;
+  repeated uint32 tag_id = 3;
+  string title = 4;
+  string desc = 5;
+  uint32 avatar_skill1 = 6;
+  uint32 avatar_skill2 = 7;
+  uint32 avatar_skill3 = 8;
+  uint32 avatar_skill4 = 9;
+  uint32 pet_skill = 10;
+  uint32 loadout_id = 11;
+  uint32 recommend_type = 12;
+  uint32 role = 13;
+  uint32 active_skill = 14;
+}
+
+message LoadoutBuildSettingDesc {
+  string region = 1;
+  uint32 build_max = 2;
+  uint32 build_default_avatar = 3;
+}
+
+message PresetLoadoutSchema {
+  uint32 entry_id = 1;
+  uint32 avatar_id = 2;
+  repeated AvatarSkillSlot avatar_skills = 3;
+  uint32 pet_skill = 4;
+  uint32 loadout_id = 5;
+  string schema_name = 6;
+  bool is_selected = 7;
+  uint32 auto_mode = 8;
+  uint32 pet_id = 9;
+  uint32 load_out_v2 = 10;
+}
+
+message CSSelectPresetLoadoutReq_SelectProfile {
+  uint32 avatar_id = 1;
+}
+
+message CSSelectPresetLoadoutReq_EquipSkill {
+  uint32 avatar_id = 1;
+  repeated uint32 slot_ids = 2;
+  repeated uint32 skill_ids = 3;
+  repeated int32 equip_sources = 4;
+}
+
+message CSSelectPresetLoadoutReq_ChooseLoadout {
+  repeated uint32 loadouts = 1;
+}
+
+message CSSelectPresetLoadoutReq_SelectPet {
+  uint32 pet_id = 1;
+  bool is_selected = 2;
+}
+
+message CSSelectPresetLoadoutReq_SelectPetSkill {
+  uint32 pet_id = 1;
+  uint32 skill_id = 3;
+}
+
+message CSSelectPresetLoadoutReq_UpdatePresetLoadout {
+  repeated PresetLoadoutSchema preset_schema = 1;
+}
+
+message CSSelectPresetLoadoutReq_ChooseLoadOutV2 {
+  uint32 load_out_v2 = 1;
+}
+
+message CSSelectPresetLoadoutRes_SelectProfile {
+  AvatarProfile profile = 1;
+}
+
+message CSSelectPresetLoadoutRes_EquipSkill {
+  repeated AvatarProfile profiles = 1;
+}
+
+message CSSelectPresetLoadoutRes_ChooseLoadout {
+  SelectedItems items = 1;
+}
+
+message CSSelectPresetLoadoutRes_SelectPet {
+}
+
+message CSSelectPresetLoadoutRes_SelectPetSkill {
+}
+
+message CSSelectPresetLoadoutRes_UpdatePresetLoadout {
+}
+
+message CSSelectPresetLoadoutRes_ChooseLoadOutV2 {
+  uint32 load_out_v2 = 1;
+}
+

@@ -1,0 +1,41 @@
+{
+  "enabled": true,
+  "share_limit": 10,
+  "levels": [
+    {"level":1,"points":100,"badge":1,"profile_badge":1,"name_color":1},
+    {"level":2,"points":300,"badge":2,"profile_badge":2,"name_color":1,"set_share":1,"avatar_frame":1,"add_friend":1},
+    {"level":3,"points":600,"badge":3,"profile_badge":3,"name_color":1,"set_share":1,"avatar_frame":1,"add_friend":1,"profile_skin":1,"interface_skin":1,"add_set":1},
+    {"level":4,"points":1000,"badge":4,"profile_badge":4,"name_color":1,"set_share":1,"avatar_frame":2,"add_friend":1,"profile_skin":1,"interface_skin":1,"add_set":1,"profile_ani":1,"festival":1,"big_screen":1},
+    {"level":5,"points":1500,"badge":5,"profile_badge":5,"name_color":2,"set_share":1,"avatar_frame":2,"add_friend":1,"profile_skin":1,"interface_skin":1,"add_set":1,"profile_ani":1,"festival":1,"big_screen":1,"matchmaking_blacklist":1,"exclusive_shop":1},
+    {"level":6,"points":2500,"badge":6,"profile_badge":6,"name_color":2,"set_share":1,"avatar_frame":3,"add_friend":1,"profile_skin":2,"interface_skin":2,"add_set":1,"profile_ani":1,"festival":1,"big_screen":1,"matchmaking_blacklist":1,"exclusive_shop":1,"exclusive_gacha":1,"emote":1},
+    {"level":7,"points":4000,"badge":7,"profile_badge":7,"name_color":2,"set_share":1,"avatar_frame":3,"add_friend":1,"profile_skin":2,"interface_skin":2,"add_set":1,"profile_ani":2,"festival":1,"big_screen":1,"matchmaking_blacklist":1,"exclusive_shop":1,"exclusive_gacha":1,"emote":1,"avatar_banner1":1,"avatar_banner2":1,"avatar_banner3":1,"gloo_wall":1},
+    {"level":8,"points":200000,"badge":8,"profile_badge":8,"name_color":3,"set_share":1,"avatar_frame":4,"add_friend":1,"profile_skin":3,"interface_skin":3,"add_set":1,"profile_ani":2,"festival":1,"big_screen":1,"matchmaking_blacklist":1,"exclusive_shop":1,"exclusive_gacha":1,"emote":1,"avatar_banner1":1,"avatar_banner2":1,"avatar_banner3":1,"gloo_wall":2,"prime_leader_board":1}
+  ],
+  "store": {
+    "store_id": 1,
+    "start_timestamp": 0,
+    "end_timestamp": 2147483647,
+    "giver_level_limit": 1,
+    "receiver_level_limit": 1,
+    "send_gift_time_limited": 86400,
+    "send_gift_num_limited": 10,
+    "points_per_spend": 1,
+    "items": [
+      {"commodity_id":1,"item_type":0,"item_id":902049012,"sort_id":1,"award_num":1,"award_time":0,"coins_price":0,"gems_price":300,"discount_price":300,"tag_key":"prime_avatar_1","language":"pt-br","image_url":"","return_type":0,"return_id":0},
+      {"commodity_id":2,"item_type":0,"item_id":901049012,"sort_id":2,"award_num":1,"award_time":0,"coins_price":0,"gems_price":300,"discount_price":300,"tag_key":"prime_banner_1","language":"pt-br","image_url":"","return_type":0,"return_id":0},
+      {"commodity_id":3,"item_type":0,"item_id":902049013,"sort_id":3,"award_num":1,"award_time":0,"coins_price":0,"gems_price":400,"discount_price":400,"tag_key":"prime_avatar_2","language":"pt-br","image_url":"","return_type":0,"return_id":0},
+      {"commodity_id":4,"item_type":0,"item_id":901049013,"sort_id":4,"award_num":1,"award_time":0,"coins_price":0,"gems_price":400,"discount_price":400,"tag_key":"prime_banner_2","language":"pt-br","image_url":"","return_type":0,"return_id":0},
+      {"commodity_id":5,"item_type":0,"item_id":902049014,"sort_id":5,"award_num":1,"award_time":0,"coins_price":0,"gems_price":500,"discount_price":500,"tag_key":"prime_avatar_3","language":"pt-br","image_url":"","return_type":0,"return_id":0},
+      {"commodity_id":6,"item_type":0,"item_id":901049014,"sort_id":6,"award_num":1,"award_time":0,"coins_price":0,"gems_price":500,"discount_price":500,"tag_key":"prime_banner_3","language":"pt-br","image_url":"","return_type":0,"return_id":0},
+      {"commodity_id":7,"item_type":0,"item_id":907104948,"sort_id":7,"award_num":1,"award_time":0,"coins_price":0,"gems_price":700,"discount_price":700,"tag_key":"prime_gloo","language":"pt-br","image_url":"","return_type":0,"return_id":0}
+    ],
+    "gift_items": [
+      {"commodity_id":1,"item_type":0,"item_id":902049012,"sort_id":1,"award_num":1,"award_time":0,"coins_price":0,"gems_price":300,"discount_price":300,"tag_key":"prime_avatar_1","language":"pt-br","image_url":"","return_type":0,"return_id":0},
+      {"commodity_id":2,"item_type":0,"item_id":901049012,"sort_id":2,"award_num":1,"award_time":0,"coins_price":0,"gems_price":300,"discount_price":300,"tag_key":"prime_banner_1","language":"pt-br","image_url":"","return_type":0,"return_id":0},
+      {"commodity_id":7,"item_type":0,"item_id":907104948,"sort_id":3,"award_num":1,"award_time":0,"coins_price":0,"gems_price":700,"discount_price":700,"tag_key":"prime_gloo","language":"pt-br","image_url":"","return_type":0,"return_id":0}
+    ]
+  },
+  "festivals": [],
+  "festival_awards": [],
+  "events": []
+}
