@@ -15,6 +15,18 @@ app.disable('x-powered-by');
 app.set('etag', false);
 applyRequestLogger(app);
 
+// Debug: registra o corpo bruto que chega nos endpoints de auth, antes do router.
+app.use(express.raw({ type: () => true, limit: '16mb' }));
+app.use((req, res, next) => {
+  if (req.method === 'POST' && /MajorLogin|MajorRegister|^\/Login/.test(req.path)) {
+    const b = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0);
+    logger.info('[debug] %s ct=%s clen=%s got=%d head=%s tail=%s',
+      req.path, req.headers['content-type'], req.headers['content-length'], b.length,
+      b.slice(0, 40).toString('latin1'), b.slice(-12).toString('latin1'));
+  }
+  next();
+});
+
 app.use('/live', require('./routes/version'));
 
 // CDN de expansao/assets (igual ao liveApp original): serve local e faz proxy
