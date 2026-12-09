@@ -40,7 +40,10 @@ function handleChangeClothes(reqObj, ctx) {
     account.profile.profiles = profiles;
   }
 
-  if (Array.isArray(reqObj && reqObj.clothes)) {
+  // Igual ao servidor 1.70 que equipa de verdade: lista vazia NAO apaga o que
+  // ja estava equipado. O cliente manda clothes:[] em varias telas e isso
+  // zerava o visual.
+  if (Array.isArray(reqObj && reqObj.clothes) && reqObj.clothes.length > 0) {
     profile.clothes = reqObj.clothes.slice();
   }
   if (reqObj && reqObj.skin_color != null) {
